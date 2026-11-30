@@ -1,0 +1,15 @@
+{
+ "*": {
+  "edits": [
+   {
+    "op": "add",
+    "kind": "attribute",
+    "label": "nombre maximal d'emprunts",
+    "definition": "Nombre d'emprunts simultanés permis par une formule.",
+    "domain": "FORMULE",
+    "datatype": "integer",
+    "rationale": "Demande de l'expert (réponse de démo, toujours la même)."
+   }
+  ]
+ }
+}

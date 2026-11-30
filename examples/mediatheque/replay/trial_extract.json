@@ -1,0 +1,146 @@
+{
+ "reglement.md#1": {
+  "entities": [],
+  "relations": [],
+  "unmapped": [
+   {
+    "statement": "La durée de l'emprunt est de 21 jours.",
+    "reason": "Emprunt n'a pas d'attribut de durée."
+   }
+  ]
+ },
+ "formules.md#1": {
+  "entities": [
+   {
+    "entity_id": "a",
+    "class_name": "FORMULE",
+    "name": "Découverte",
+    "attributes": [
+     {
+      "attribute": "MONTANT_ANNUEL",
+      "value": "12"
+     }
+    ],
+    "quote": "La formule Découverte coûte 12 euros par an"
+   },
+   {
+    "entity_id": "b",
+    "class_name": "FORMULE",
+    "name": "Passion",
+    "attributes": [
+     {
+      "attribute": "MONTANT_ANNUEL",
+      "value": "trente"
+     }
+    ],
+    "quote": "La formule Passion coûte 30 euros par an"
+   },
+   {
+    "entity_id": "c",
+    "class_name": "SERVICE",
+    "name": "réservation en ligne",
+    "attributes": [],
+    "quote": "service de réservation en ligne"
+   }
+  ],
+  "relations": [
+   {
+    "source_id": "b",
+    "relation": "INCLUT",
+    "target_id": "c"
+   },
+   {
+    "source_id": "c",
+    "relation": "INCLUT",
+    "target_id": "b"
+   }
+  ],
+  "unmapped": [
+   {
+    "statement": "La formule Passion permet 20 emprunts simultanés.",
+    "reason": "Formule n'a pas de plafond d'emprunts."
+   }
+  ]
+ },
+ "catalogue.md#1": {
+  "entities": [
+   {
+    "entity_id": "a",
+    "class_name": "LIVRE",
+    "name": "Les Vents du large",
+    "attributes": [],
+    "quote": "« Les Vents du large »"
+   },
+   {
+    "entity_id": "b",
+    "class_name": "AUTEUR",
+    "name": "Anaïs Morel",
+    "attributes": [],
+    "quote": "écrit par Anaïs Morel"
+   },
+   {
+    "entity_id": "c",
+    "class_name": "EXEMPLAIRE",
+    "name": "R-101",
+    "attributes": [],
+    "quote": "cotés R-101 et R-102"
+   },
+   {
+    "entity_id": "d",
+    "class_name": "EXEMPLAIRE",
+    "name": "R-102",
+    "attributes": [],
+    "quote": "cotés R-101 et R-102"
+   },
+   {
+    "entity_id": "f",
+    "class_name": "FILM",
+    "name": "Nuit d'été",
+    "attributes": [],
+    "quote": "Le film « Nuit d'été »"
+   },
+   {
+    "entity_id": "g",
+    "class_name": "AUTEUR",
+    "name": "Paul Garrec",
+    "attributes": [],
+    "quote": "réalisé par Paul Garrec"
+   },
+   {
+    "entity_id": "h",
+    "class_name": "EXEMPLAIRE",
+    "name": "F-007",
+    "attributes": [],
+    "quote": "coté F-007"
+   }
+  ],
+  "relations": [
+   {
+    "source_id": "a",
+    "relation": "A_POUR_AUTEUR",
+    "target_id": "b"
+   },
+   {
+    "source_id": "a",
+    "relation": "POSSEDE_EXEMPLAIRE",
+    "target_id": "c"
+   },
+   {
+    "source_id": "a",
+    "relation": "POSSEDE_EXEMPLAIRE",
+    "target_id": "d"
+   },
+   {
+    "source_id": "f",
+    "relation": "A_POUR_AUTEUR",
+    "target_id": "g"
+   },
+   {
+    "source_id": "f",
+    "relation": "POSSEDE_EXEMPLAIRE",
+    "target_id": "h"
+   }
+  ],
+  "unmapped": []
+ }
+}

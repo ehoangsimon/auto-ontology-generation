@@ -1,0 +1,207 @@
+{
+ "1": {
+  "terms": [
+   {
+    "label": "Adhérent",
+    "kind": "class",
+    "definition": "Personne physique inscrite à la médiathèque.",
+    "member_ids": [
+     "t10",
+     "t7"
+    ],
+    "cq_ids": [
+     "CQ5"
+    ],
+    "in_scope": true,
+    "note": "Acteur central ; « lecteur inscrit » est un synonyme."
+   },
+   {
+    "label": "Abonnement",
+    "kind": "class",
+    "definition": "Droit nominatif souscrit par un adhérent, valable un an.",
+    "member_ids": [
+     "t11"
+    ],
+    "cq_ids": [],
+    "in_scope": true,
+    "note": "Central dans le règlement."
+   },
+   {
+    "label": "Emprunt",
+    "kind": "class",
+    "definition": "Prêt daté d'un exemplaire à un adhérent.",
+    "member_ids": [
+     "t12"
+    ],
+    "cq_ids": [
+     "CQ5"
+    ],
+    "in_scope": true,
+    "note": "Nécessaire à CQ5."
+   },
+   {
+    "label": "Pénalité",
+    "kind": "class",
+    "definition": "Somme due en cas de retard.",
+    "member_ids": [
+     "t13"
+    ],
+    "cq_ids": [],
+    "in_scope": false,
+    "note": "Aucune question ne l'utilise."
+   },
+   {
+    "label": "souscrit",
+    "kind": "relation",
+    "definition": "Un adhérent souscrit un abonnement.",
+    "member_ids": [
+     "t14"
+    ],
+    "cq_ids": [],
+    "in_scope": true,
+    "note": "Relie adhérent et abonnement."
+   },
+   {
+    "label": "date de souscription",
+    "kind": "attribute",
+    "definition": "Date d'effet de l'abonnement.",
+    "member_ids": [
+     "t15"
+    ],
+    "cq_ids": [],
+    "in_scope": true,
+    "note": "Donnée de base."
+   },
+   {
+    "label": "Médiathèque des Tilleuls",
+    "kind": "instance",
+    "definition": "La médiathèque.",
+    "member_ids": [
+     "t17"
+    ],
+    "cq_ids": [],
+    "in_scope": false,
+    "note": "Une seule instance."
+   },
+   {
+    "label": "Formule",
+    "kind": "class",
+    "definition": "Type d'abonnement proposé au public.",
+    "member_ids": [
+     "t6"
+    ],
+    "cq_ids": [
+     "CQ1",
+     "CQ2"
+    ],
+    "in_scope": true,
+    "note": "Nécessaire à CQ1 et CQ2."
+   },
+   {
+    "label": "montant annuel",
+    "kind": "attribute",
+    "definition": "Prix annuel d'une formule, en euros.",
+    "member_ids": [
+     "t8"
+    ],
+    "cq_ids": [
+     "CQ1"
+    ],
+    "in_scope": true,
+    "note": "Nécessaire à CQ1."
+   },
+   {
+    "label": "Service",
+    "kind": "class",
+    "definition": "Prestation accessible via une formule.",
+    "member_ids": [
+     "t9"
+    ],
+    "cq_ids": [
+     "CQ2"
+    ],
+    "in_scope": true,
+    "note": "Nécessaire à CQ2."
+   },
+   {
+    "label": "Ouvrage",
+    "kind": "class",
+    "definition": "Œuvre décrite au catalogue.",
+    "member_ids": [
+     "t1"
+    ],
+    "cq_ids": [
+     "CQ3",
+     "CQ4"
+    ],
+    "in_scope": true,
+    "note": "Nécessaire à CQ3 et CQ4."
+   },
+   {
+    "label": "Livre",
+    "kind": "class",
+    "definition": "Ouvrage imprimé.",
+    "member_ids": [
+     "t2"
+    ],
+    "cq_ids": [
+     "CQ3"
+    ],
+    "in_scope": true,
+    "note": "Type d'ouvrage."
+   },
+   {
+    "label": "Film",
+    "kind": "class",
+    "definition": "Ouvrage audiovisuel.",
+    "member_ids": [
+     "t3"
+    ],
+    "cq_ids": [
+     "CQ3"
+    ],
+    "in_scope": true,
+    "note": "Type d'ouvrage."
+   },
+   {
+    "label": "Exemplaire",
+    "kind": "class",
+    "definition": "Support physique d'un ouvrage.",
+    "member_ids": [
+     "t4"
+    ],
+    "cq_ids": [
+     "CQ4",
+     "CQ5"
+    ],
+    "in_scope": true,
+    "note": "Nécessaire à CQ4 et CQ5."
+   },
+   {
+    "label": "cote",
+    "kind": "attribute",
+    "definition": "Code de rangement d'un exemplaire.",
+    "member_ids": [
+     "t5"
+    ],
+    "cq_ids": [],
+    "in_scope": true,
+    "note": "Identifie l'exemplaire."
+   },
+   {
+    "label": "Auteur",
+    "kind": "class",
+    "definition": "Personne qui a écrit ou réalisé un ouvrage.",
+    "member_ids": [],
+    "cq_ids": [
+     "CQ3"
+    ],
+    "in_scope": true,
+    "note": "Demandé par CQ3, absent des termes extraits."
+   }
+  ]
+ },
+ "*": {
+  "terms": []
+ }
+}

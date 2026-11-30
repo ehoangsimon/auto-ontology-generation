@@ -1,0 +1,33 @@
+{
+ "*": {
+  "verdicts": [
+   {
+    "name": "LECTEUR",
+    "verdict": "duplicate",
+    "target": "ADHERENT",
+    "label": null,
+    "other_end": null,
+    "allowed_values": [],
+    "reason": "Un lecteur inscrit est un adhérent."
+   },
+   {
+    "name": "TARIFS",
+    "verdict": "section",
+    "target": null,
+    "label": null,
+    "other_end": null,
+    "allowed_values": [],
+    "reason": "C'est une partie du document, pas une chose du domaine."
+   },
+   {
+    "name": "LIVRE",
+    "verdict": "type",
+    "target": null,
+    "label": null,
+    "other_end": null,
+    "allowed_values": [],
+    "reason": ""
+   }
+  ]
+ }
+}

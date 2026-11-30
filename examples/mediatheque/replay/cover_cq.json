@@ -1,0 +1,99 @@
+{
+ "CQ1": {
+  "kind": "lookup",
+  "anchor": "FORMULE",
+  "steps": [],
+  "attributes": [
+   "MONTANT_ANNUEL"
+  ],
+  "edits": [],
+  "note": "Le prix est porté par la formule."
+ },
+ "CQ2": {
+  "kind": "enumerate",
+  "anchor": "FORMULE",
+  "steps": [
+   {
+    "relation": "INCLUT",
+    "direction": "out"
+   }
+  ],
+  "attributes": [],
+  "edits": [
+   {
+    "op": "add",
+    "kind": "relation",
+    "label": "inclut",
+    "definition": "Une formule inclut un service.",
+    "domain": "FORMULE",
+    "range": "SERVICE",
+    "rationale": "CQ2 demande les services d'une formule."
+   }
+  ],
+  "note": "Il manquait le lien formule-service."
+ },
+ "CQ3": {
+  "kind": "enumerate",
+  "anchor": "AUTEUR",
+  "steps": [
+   {
+    "relation": "A_POUR_AUTEUR",
+    "direction": "out"
+   }
+  ],
+  "attributes": [],
+  "edits": [],
+  "note": "Ouvrages par auteur."
+ },
+ "CQ3:2": {
+  "kind": "enumerate",
+  "anchor": "AUTEUR",
+  "steps": [
+   {
+    "relation": "A_POUR_AUTEUR",
+    "direction": "in"
+   }
+  ],
+  "attributes": [],
+  "edits": [],
+  "note": "Ouvrages par auteur."
+ },
+ "CQ4": {
+  "kind": "aggregate",
+  "anchor": "OUVRAGE",
+  "steps": [
+   {
+    "relation": "POSSEDE_EXEMPLAIRE",
+    "direction": "out"
+   }
+  ],
+  "attributes": [],
+  "edits": [],
+  "note": "Compte des exemplaires d'un ouvrage."
+ },
+ "CQ5": {
+  "kind": "enumerate",
+  "anchor": "ADHERENT",
+  "steps": [
+   {
+    "relation": "EFFECTUE_PAR",
+    "direction": "in"
+   },
+   {
+    "relation": "PORTE_SUR",
+    "direction": "out"
+   }
+  ],
+  "attributes": [],
+  "edits": [],
+  "note": "Via les emprunts."
+ },
+ "CQ6": {
+  "kind": "text_only",
+  "anchor": null,
+  "steps": [],
+  "attributes": [],
+  "edits": [],
+  "note": "Procédure décrite dans le règlement."
+ }
+}

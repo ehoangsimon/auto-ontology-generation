@@ -1,0 +1,24 @@
+{
+ "*": {
+  "links": [
+   {
+    "element": "OUVRAGE",
+    "iri": "http://example.org/standard#Work",
+    "relation": "equivalent",
+    "rationale": "Même notion."
+   },
+   {
+    "element": "INCLUT",
+    "iri": "http://example.org/standard#includes",
+    "relation": "narrower",
+    "rationale": "Libellé identique."
+   },
+   {
+    "element": "ADHERENT",
+    "iri": "http://example.org/standard#Invented",
+    "relation": "narrower",
+    "rationale": "(erreur volontaire : IRI inventée)"
+   }
+  ]
+ }
+}

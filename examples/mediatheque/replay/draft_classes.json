@@ -1,0 +1,110 @@
+{
+ "*": {
+  "classes": [
+   {
+    "label": "Adhérent",
+    "definition": "Personne physique inscrite à la médiathèque.",
+    "parent_label": "Personne",
+    "term_ids": [
+     "T1"
+    ],
+    "synonyms": []
+   },
+   {
+    "label": "Abonnement",
+    "definition": "Droit nominatif souscrit par un adhérent.",
+    "parent_label": null,
+    "term_ids": [
+     "T2"
+    ],
+    "synonyms": []
+   },
+   {
+    "label": "Emprunt",
+    "definition": "Prêt daté d'un exemplaire à un adhérent.",
+    "parent_label": null,
+    "term_ids": [
+     "T3"
+    ],
+    "synonyms": []
+   },
+   {
+    "label": "Formule",
+    "definition": "Type d'abonnement.",
+    "parent_label": null,
+    "term_ids": [
+     "T8"
+    ],
+    "synonyms": []
+   },
+   {
+    "label": "Service",
+    "definition": "Prestation.",
+    "parent_label": null,
+    "term_ids": [
+     "T10"
+    ],
+    "synonyms": []
+   },
+   {
+    "label": "Ouvrage",
+    "definition": "Œuvre.",
+    "parent_label": null,
+    "term_ids": [
+     "T11"
+    ],
+    "synonyms": []
+   },
+   {
+    "label": "Livre / roman",
+    "definition": "Ouvrage imprimé.",
+    "parent_label": "Ouvrage",
+    "term_ids": [
+     "T12"
+    ],
+    "synonyms": []
+   },
+   {
+    "label": "Film",
+    "definition": "Ouvrage audiovisuel.",
+    "parent_label": "Ouvrage",
+    "term_ids": [
+     "T13"
+    ],
+    "synonyms": []
+   },
+   {
+    "label": "Exemplaire",
+    "definition": "Support physique.",
+    "parent_label": null,
+    "term_ids": [
+     "T14"
+    ],
+    "synonyms": []
+   },
+   {
+    "label": "Auteur",
+    "definition": "Personne qui a écrit ou réalisé un ouvrage.",
+    "parent_label": "Personne",
+    "term_ids": [
+     "T16"
+    ],
+    "synonyms": []
+   },
+   {
+    "label": "Lecteur",
+    "definition": "Personne qui emprunte des ouvrages.",
+    "parent_label": "Personne",
+    "term_ids": [],
+    "synonyms": []
+   },
+   {
+    "label": "Tarifs",
+    "definition": "Partie du document qui donne les prix des formules.",
+    "parent_label": null,
+    "term_ids": [],
+    "synonyms": []
+   }
+  ]
+ }
+}

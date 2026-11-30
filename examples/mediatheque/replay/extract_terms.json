@@ -1,0 +1,133 @@
+{
+ "reglement.md#1": {
+  "terms": [
+   {
+    "label": "Adhérent",
+    "kind": "class",
+    "definition": "Personne physique inscrite à la médiathèque.",
+    "synonyms": [],
+    "quote": "Un adhérent est une personne physique inscrite à la médiathèque"
+   },
+   {
+    "label": "Abonnement",
+    "kind": "class",
+    "definition": "Droit nominatif souscrit par un adhérent.",
+    "synonyms": [],
+    "quote": "Chaque adhérent souscrit un abonnement d'une formule donnée"
+   },
+   {
+    "label": "Emprunt",
+    "kind": "class",
+    "definition": "Prêt d'un exemplaire à un adhérent.",
+    "synonyms": [],
+    "quote": "Un emprunt porte sur un seul exemplaire"
+   },
+   {
+    "label": "Pénalité",
+    "kind": "class",
+    "definition": "Somme due en cas de retard.",
+    "synonyms": [],
+    "quote": "Tout retard entraîne une pénalité"
+   },
+   {
+    "label": "souscrit",
+    "kind": "relation",
+    "definition": "Un adhérent souscrit un abonnement.",
+    "synonyms": [],
+    "quote": "Chaque adhérent souscrit un abonnement"
+   },
+   {
+    "label": "date de souscription",
+    "kind": "attribute",
+    "definition": "Date d'effet de l'abonnement.",
+    "synonyms": [],
+    "quote": "L'abonnement prend effet à la date de souscription"
+   },
+   {
+    "label": "Bibliothécaire",
+    "kind": "class",
+    "definition": "Agent de la médiathèque.",
+    "synonyms": [],
+    "quote": "Le bibliothécaire accueille le public"
+   },
+   {
+    "label": "Médiathèque des Tilleuls",
+    "kind": "instance",
+    "definition": "La médiathèque.",
+    "synonyms": [],
+    "quote": "La médiathèque des Tilleuls est ouverte à tous"
+   }
+  ]
+ },
+ "formules.md#1": {
+  "terms": [
+   {
+    "label": "Formule",
+    "kind": "class",
+    "definition": "Type d'abonnement proposé.",
+    "synonyms": [],
+    "quote": "La formule Découverte coûte 12 euros par an"
+   },
+   {
+    "label": "Lecteur inscrit",
+    "kind": "class",
+    "definition": "Personne inscrite.",
+    "synonyms": [],
+    "quote": "Le lecteur inscrit peut changer de formule"
+   },
+   {
+    "label": "montant annuel",
+    "kind": "attribute",
+    "definition": "Prix annuel d'une formule.",
+    "synonyms": [],
+    "quote": "coûte 30 euros par an"
+   },
+   {
+    "label": "Service",
+    "kind": "class",
+    "definition": "Prestation accessible via une formule.",
+    "synonyms": [],
+    "quote": "Elle donne accès au service de réservation en ligne"
+   }
+  ]
+ },
+ "catalogue.md#1": {
+  "terms": [
+   {
+    "label": "Ouvrage",
+    "kind": "class",
+    "definition": "Œuvre décrite au catalogue.",
+    "synonyms": [],
+    "quote": "Un ouvrage existe en un ou plusieurs exemplaires"
+   },
+   {
+    "label": "Livre",
+    "kind": "class",
+    "definition": "Ouvrage imprimé.",
+    "synonyms": [],
+    "quote": "Le catalogue décrit les livres et les films"
+   },
+   {
+    "label": "Film",
+    "kind": "class",
+    "definition": "Ouvrage audiovisuel.",
+    "synonyms": [],
+    "quote": "Le catalogue décrit les livres et les films"
+   },
+   {
+    "label": "Exemplaire",
+    "kind": "class",
+    "definition": "Support physique d'un ouvrage.",
+    "synonyms": [],
+    "quote": "La médiathèque en possède deux exemplaires"
+   },
+   {
+    "label": "cote",
+    "kind": "attribute",
+    "definition": "Code de rangement d'un exemplaire.",
+    "synonyms": [],
+    "quote": "un exemplaire coté F-007"
+   }
+  ]
+ }
+}

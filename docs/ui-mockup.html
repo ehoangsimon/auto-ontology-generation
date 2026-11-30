@@ -1,0 +1,560 @@
+<title>Domain Ontology Workshop</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an app page inside an existing PrimeNG (Lara) interface — top bar, step bar, one working area per step, help drawer on the right. */
+:root {
+  --bg: #f5f7f9; --surface: #ffffff; --surface-2: #f0f3f6; --line: #dde3ea; --fg: #1e2a36; --muted: #5c6b7a;
+  --primary: #1f6f8b; --primary-soft: #e3f0f5; --primary-fg: #ffffff;
+  --ok: #1d7a4a; --ok-soft: #e2f3ea; --warn: #9a6200; --warn-soft: #fbf0db; --bad: #b3382c; --bad-soft: #fbe6e3;
+  --cat: #6b4fa1; --cat-soft: #efeaf8;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --radius: 6px; --shadow: 0 1px 2px rgba(20, 40, 60, .06), 0 2px 8px rgba(20, 40, 60, .05);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12181e; --surface: #1a222a; --surface-2: #212b34; --line: #2e3a46; --fg: #e3e9ef; --muted: #98a6b4;
+  --primary: #5fb3cf; --primary-soft: #1d3440; --primary-fg: #0d1a20;
+  --ok: #5cc48d; --ok-soft: #173326; --warn: #e2ad4f; --warn-soft: #3a2e16; --bad: #ee8276; --bad-soft: #3d201d;
+  --cat: #b39ae6; --cat-soft: #2c2440; --shadow: 0 1px 2px rgba(0,0,0,.4); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12181e; --surface: #1a222a; --surface-2: #212b34; --line: #2e3a46; --fg: #e3e9ef; --muted: #98a6b4;
+  --primary: #5fb3cf; --primary-soft: #1d3440; --primary-fg: #0d1a20;
+  --ok: #5cc48d; --ok-soft: #173326; --warn: #e2ad4f; --warn-soft: #3a2e16; --bad: #ee8276; --bad-soft: #3d201d;
+  --cat: #b39ae6; --cat-soft: #2c2440; --shadow: 0 1px 2px rgba(0,0,0,.4); color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font: 14px/1.5 var(--font); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px }
+h1, h2, h3 { margin: 0; line-height: 1.25; text-wrap: balance }
+h1 { font-size: 20px; font-weight: 600 } h2 { font-size: 16px; font-weight: 600 } h3 { font-size: 14px; font-weight: 600 }
+button { font: inherit; cursor: pointer }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px }
+code, .mono { font-family: var(--mono); font-size: 12px }
+.muted { color: var(--muted) } .small { font-size: 12px }
+.wrap { max-width: 1320px; margin: 0 auto; display: grid; gap: 14px }
+
+/* top bar + stepper */
+.topbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding-block: 14px 4px }
+.crumb { color: var(--muted); font-size: 12px }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.btn { border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: var(--radius); padding: 6px 12px; display: inline-flex; gap: 6px; align-items: center; white-space: nowrap }
+.btn:hover { border-color: var(--primary) }
+.btn.primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 500 }
+.btn.text { border-color: transparent; background: none; color: var(--primary); padding-inline: 6px }
+.btn.sm { padding: 3px 9px; font-size: 12px }
+.btn[disabled] { opacity: .5; cursor: not-allowed }
+.steps { display: flex; gap: 0; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow) }
+.step { flex: 1 0 auto; display: flex; gap: 8px; align-items: center; padding: 10px 14px; border: 0; background: none; color: var(--muted); border-bottom: 2px solid transparent; text-align: left }
+.step .n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; background: var(--surface-2); color: var(--muted); flex: none }
+.step.done .n { background: var(--ok-soft); color: var(--ok) }
+.step.on { color: var(--fg); border-bottom-color: var(--primary); font-weight: 600 }
+.step.on .n { background: var(--primary); color: var(--primary-fg) }
+.step small { display: block; font-weight: 400; font-size: 11px; color: var(--muted) }
+
+/* panels */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; min-width: 0 }
+.head { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; justify-content: space-between }
+.lead { max-width: 70ch; color: var(--muted); margin: 4px 0 0 }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px }
+.tag { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 500; background: var(--surface-2); color: var(--muted); white-space: nowrap }
+.tag.class { background: var(--primary-soft); color: var(--primary) } .tag.cat { background: var(--cat-soft); color: var(--cat) }
+.tag.attr { background: var(--ok-soft); color: var(--ok) } .tag.rel { background: var(--warn-soft); color: var(--warn) }
+.tag.inst { background: var(--surface-2); color: var(--muted) } .tag.bad { background: var(--bad-soft); color: var(--bad) }
+.tag.warn { background: var(--warn-soft); color: var(--warn) } .tag.ok { background: var(--ok-soft); color: var(--ok) }
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); overflow-x: auto }
+.tab { border: 0; background: none; padding: 8px 12px; color: var(--muted); border-bottom: 2px solid transparent; white-space: nowrap }
+.tab.on { color: var(--fg); border-bottom-color: var(--primary); font-weight: 600 }
+.count { background: var(--surface-2); border-radius: 999px; padding: 0 7px; font-size: 11px; margin-left: 4px }
+.tab.on .count { background: var(--primary-soft); color: var(--primary) }
+table { width: 100%; border-collapse: collapse; font-size: 13px }
+th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; padding: 8px; border-bottom: 1px solid var(--line); white-space: nowrap }
+td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top }
+tr.sel td { background: var(--primary-soft) }
+tbody tr { cursor: pointer } tbody tr:hover td { background: var(--surface-2) }
+.scroll { overflow-x: auto }
+.quote { border-left: 3px solid var(--line); padding: 4px 10px; margin: 6px 0; color: var(--fg); background: var(--surface-2); border-radius: 0 var(--radius) var(--radius) 0 }
+.quote cite { display: block; font-style: normal; font-size: 11px; color: var(--muted) }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 3px 10px; font-size: 12px; color: var(--fg) }
+.chip.on { background: var(--primary); color: var(--primary-fg); border-color: var(--primary) }
+.switch { position: relative; width: 34px; height: 18px; border-radius: 9px; background: var(--line); border: 0; flex: none }
+.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); transition: left .15s }
+.switch.on { background: var(--primary) } .switch.on::after { left: 18px }
+
+/* model explorer */
+.explorer { display: grid; grid-template-columns: 260px minmax(0, 1fr) 320px; gap: 14px; align-items: start }
+@media (max-width: 1100px) { .explorer { grid-template-columns: 240px minmax(0, 1fr) } .explorer .side { grid-column: 1 / -1 } }
+@media (max-width: 720px) { .explorer { grid-template-columns: 1fr } }
+.tree { list-style: none; margin: 0; padding: 0 }
+.tree ul { list-style: none; margin: 0; padding-left: 16px; border-left: 1px dashed var(--line); margin-left: 9px }
+.node { display: flex; gap: 6px; align-items: center; width: 100%; border: 0; background: none; color: var(--fg); padding: 4px 6px; border-radius: var(--radius); text-align: left }
+.node:hover { background: var(--surface-2) } .node.on { background: var(--primary-soft); color: var(--primary); font-weight: 600 }
+.node .dot { width: 8px; height: 8px; border-radius: 2px; background: var(--primary); flex: none }
+.node.category .dot { background: var(--cat); border-radius: 50% }
+.node .marks { margin-left: auto; display: flex; gap: 3px }
+.mark { font-size: 10px; padding: 0 5px; border-radius: 999px; background: var(--warn-soft); color: var(--warn) }
+.mark.dup { background: var(--bad-soft); color: var(--bad) }
+.sentence { padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius); display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline }
+.sentence b { color: var(--primary) } .sentence .rel { color: var(--warn); font-weight: 600 }
+.list { display: grid; gap: 8px }
+.section-title { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 0 8px }
+.inbox { display: grid; gap: 8px }
+.item { display: grid; grid-template-columns: 4px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px 10px 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface) }
+.item .stripe { align-self: stretch; border-radius: var(--radius) 0 0 var(--radius); background: var(--warn) }
+.item.dup .stripe { background: var(--bad) } .item.q .stripe { background: var(--primary) }
+.item .why { color: var(--muted); font-size: 12px }
+.progress { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden }
+.progress > i { display: block; height: 100%; background: var(--ok) }
+svg text { fill: var(--fg); font: 11px var(--font) }
+svg .edge { stroke: var(--muted); fill: none } svg .edge.isa { stroke-dasharray: 4 3 }
+svg .elabel { fill: var(--warn); font-weight: 600; font-size: 10px }
+svg .box { fill: var(--surface); stroke: var(--primary) } svg .box.center { fill: var(--primary-soft); stroke-width: 2 }
+svg .box.category { stroke: var(--cat) }
+
+/* trial */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px }
+.kpi .v { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums }
+.kpi .l { color: var(--muted); font-size: 12px }
+details { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface) }
+details > summary { padding: 10px 12px; cursor: pointer; font-weight: 600 }
+details > div { padding: 0 12px 12px }
+.defs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px } @media (max-width: 640px) { .defs { grid-template-columns: 1fr } }
+.def { background: var(--surface-2); border-radius: var(--radius); padding: 8px 10px; font-size: 12px }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden }
+.seg button { border: 0; background: var(--surface); padding: 4px 10px; font-size: 12px; color: var(--fg) }
+.seg button + button { border-left: 1px solid var(--line) }
+.seg button.on { background: var(--primary); color: var(--primary-fg) }
+
+/* drawer, toast, job */
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100%); background: var(--surface); border-left: 1px solid var(--line); box-shadow: -8px 0 24px rgba(0,0,0,.12); padding: calc(16px + env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) 18px 18px; overflow-y: auto; z-index: 20 }
+.drawer h3 { margin-top: 14px }
+.drawer dl { margin: 0 } .drawer dt { font-weight: 600; margin-top: 12px } .drawer dd { margin: 2px 0 0; color: var(--muted) }
+.toast { position: fixed; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 8px 14px; border-radius: var(--radius); z-index: 30; font-size: 13px }
+.job { display: grid; gap: 10px }
+.log { font-family: var(--mono); font-size: 12px; background: var(--surface-2); border-radius: var(--radius); padding: 10px; max-height: 200px; overflow: auto; white-space: pre }
+.banner { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: var(--radius); background: var(--primary-soft); color: var(--fg); font-size: 13px }
+.banner.example { background: var(--warn-soft) }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px }
+.catcard { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; display: grid; gap: 6px; background: var(--surface) }
+.catcard.off { opacity: .5 }
+.catcard input { font: inherit; font-weight: 600; border: 1px solid transparent; background: none; color: var(--fg); padding: 2px 4px; border-radius: 4px; width: 100% }
+.catcard input:hover, .catcard input:focus { border-color: var(--line) }
+.fix { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line) }
+.fix:last-child { border-bottom: 0 }
+input[type=checkbox] { accent-color: var(--primary); width: 16px; height: 16px; margin-top: 2px }
+.field { display: grid; gap: 4px } .field label { font-size: 12px; color: var(--muted); font-weight: 500 }
+.field input, .field select, .field textarea { font: inherit; border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 8px; background: var(--surface); color: var(--fg) }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+</style>
+
+<div class="wrap">
+  <div class="topbar">
+    <div>
+      <div class="crumb">Knowledge bases › Domain ontologies</div>
+      <h1 id="projTitle">Fonds d'investissement</h1>
+    </div>
+    <div class="actions">
+      <span class="small muted" id="langLabel">Labels</span>
+      <div class="seg" role="group" aria-labelledby="langLabel"><button id="lang-fr" class="on">FR</button><button id="lang-en">EN</button></div>
+      <button class="btn" id="openGlossary">Glossary</button>
+      <button class="btn" id="openHelp">How this step works</button>
+    </div>
+  </div>
+  <div class="banner example">Example data: a fictional investment-fund domain, to show the screens. Click the steps to move between them.</div>
+  <nav class="steps" id="steps" aria-label="Steps"></nav>
+  <main id="view"></main>
+</div>
+<aside class="drawer" id="drawer" hidden></aside>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const STEPS = [
+  ["projects", "Ontologies", "all domains"], ["inputs", "Inputs", "documents, questions"],
+  ["vocabulary", "Vocabulary", "stop 1"], ["categories", "Main categories", "stop 2"], ["model", "Model", "stop 3"],
+  ["trial", "Trial", "stop 4"], ["final", "Final check", "stop 5"], ["published", "Published", "OWL file"]];
+
+const HELP = {
+  inputs: ["Give the documents that describe the domain and the questions the knowledge base must answer.",
+    "Add 2 to 5 representative documents. Write 5 to 15 questions as a user would ask them.",
+    "Everything is drawn from these: a kind of document that is missing will be missing from the model."],
+  vocabulary: ["The words of your domain found in the documents, each with its kind and a source quote.",
+    "Start with Needs attention. Untick what does not belong, fix a wrong kind, merge two wordings of one thing.",
+    "Only kept terms are used afterwards. A merged term becomes a synonym that ingestion still recognises."],
+  categories: ["The 8 to 15 broad kinds of things of your domain. Every detailed class will sit under one of them.",
+    "Check each is a kind of thing, not a value, a role or a report section. Reword, switch off or add, then approve.",
+    "They become the top of the model, exactly as you approve them. A category nothing uses is removed before publishing."],
+  model: ["The proposed structure: classes under the categories, their attributes, and the relations found between things in your documents.",
+    "Clear the To review list first. Then pick classes in the tree and read their sentences: each must always be true.",
+    "Your edits are validated and survive any redraft. Approving freezes the model for the trial; you can come back."],
+  trial: ["The model applied to your own documents, as ingestion will do it.",
+    "Check the sample answers. A value looked for many times but missing is worth adding in one click.",
+    "Any change to the structure requires running the trial again. Approving starts the last review."],
+  final: ["A last review for what slipped through: duplicates, names of particular things, report sections, values that change every period, wrong language.",
+    "Untick any correction you disagree with, then publish.",
+    "Ticked corrections are applied in your name and listed in the report. Publishing writes the OWL file used by ingestion."],
+  published: ["The ontology file, the extraction schema and the report.", "Download, or reopen any step to improve and publish again.", "Ingestion uses this version from now on."],
+  projects: ["Every domain ontology, its step and who is working on it.", "Open one, or create a new domain ontology.", "Each ontology is used by the knowledge bases of its domain."]
+};
+const GLOSSARY = [
+  ["Domain ontology", "The vocabulary and structure of one field, agreed once and used by every knowledge base of that field. It describes kinds of things, never the particular things themselves."],
+  ["Class", "A kind of thing of the domain: Fonds, Entreprise, Investissement. Not a class: a value (a sector), a role (a current holding), a part of a report (key figures), or one particular thing."],
+  ["Main category", "One of the 8 to 15 broad classes at the top, chosen first. Every other class sits under one of them."],
+  ["Is a kind of", "\"Every Fonds secondaire is a Fonds\": the narrower class inherits everything said about the broader one. Only when the sentence is always true."],
+  ["Attribute", "A value written on a thing: a date, an amount, a ratio. A value that changes every period belongs to a dated class (a quarterly situation)."],
+  ["Relation", "A link read as a sentence: \"a Fonds réalise un Investissement\". One idea, one relation."],
+  ["Individual", "One particular thing: the fund Alpha III. Individuals are the data, never part of the ontology."],
+  ["Label and synonyms", "The name in French and English, plus other wordings. Ingestion uses all of them to recognise mentions."],
+  ["Competency question", "A question the knowledge base must answer. It tests the model; it does not limit it."],
+  ["Validated", "An element you edited or approved. No automatic step may change it."],
+  ["Possible duplicate", "Two elements that may mean the same thing. Keep one: the other becomes its synonym."],
+  ["Standard link", "An optional pointer to a public ontology term. It changes nothing in your model; production does not read it."]
+];
+
+// fictional example model
+const M = {
+  classes: [
+    { id: "FONDS", fr: "Fonds", en: "Fund", cat: true, def: "Véhicule qui réunit des capitaux d'investisseurs pour les investir dans des entreprises.", syn: ["véhicule d'investissement"], q: 5 },
+    { id: "FONDS_SECONDAIRE", fr: "Fonds secondaire", en: "Secondary fund", parent: "FONDS", def: "Fonds qui rachète des parts d'autres fonds ou des portefeuilles existants.", syn: [], q: 1 },
+    { id: "ENTREPRISE", fr: "Entreprise", en: "Company", cat: true, def: "Société dans laquelle un fonds peut investir.", syn: ["société", "participation"], q: 4 },
+    { id: "SOCIETE_EN_PORTEFEUILLE", fr: "Société en portefeuille", en: "Portfolio company", parent: "ENTREPRISE", def: "Entreprise détenue par un fonds à la date du rapport.", syn: [], q: 2, issue: "role" },
+    { id: "INVESTISSEMENT", fr: "Investissement", en: "Investment", cat: true, def: "Prise de participation datée d'un fonds dans une entreprise.", syn: ["deal", "transaction"], q: 2 },
+    { id: "SITUATION_TRIMESTRIELLE", fr: "Situation trimestrielle", en: "Quarterly position", cat: true, def: "Valeurs d'un fonds arrêtées à la fin d'un trimestre.", syn: ["chiffres du trimestre"], q: 1 },
+    { id: "SOCIETE_DE_GESTION", fr: "Société de gestion", en: "Management company", cat: true, def: "Société qui gère un fonds et prend ses décisions d'investissement.", syn: ["gérant", "GP"], q: 1 },
+    { id: "RAPPORT", fr: "Rapport", en: "Report", cat: true, def: "Document périodique publié pour un fonds.", syn: ["reporting"], q: 1 },
+    { id: "QUARTERLY_REPORT", fr: "Quarterly Report", en: "", parent: "RAPPORT", def: "Rapport trimestriel d'un fonds.", syn: [], q: 0, issue: "dup" },
+    { id: "PERIODE", fr: "Période", en: "Period", cat: true, def: "Intervalle de temps auquel se rapportent des valeurs.", syn: [], q: 2 },
+    { id: "TRIMESTRE", fr: "Trimestre", en: "Quarter", parent: "PERIODE", def: "Période de trois mois.", syn: ["T1", "Q3"], q: 2 },
+    { id: "MARCHE", fr: "Marché", en: "Market", cat: true, def: "", syn: [], q: 0, issue: "empty" }
+  ],
+  rel: [
+    { id: "REALISE", fr: "réalise", en: "makes", d: "FONDS", r: "INVESTISSEMENT", ex: 6, q: 2 },
+    { id: "PORTE_SUR", fr: "porte sur", en: "concerns", d: "INVESTISSEMENT", r: "ENTREPRISE", ex: 7, q: 2 },
+    { id: "GERE_PAR", fr: "est géré par", en: "is managed by", d: "FONDS", r: "SOCIETE_DE_GESTION", ex: 4, q: 1 },
+    { id: "CONCERNE", fr: "concerne", en: "is about", d: "SITUATION_TRIMESTRIELLE", r: "FONDS", ex: 5, q: 1 },
+    { id: "POUR_LA_PERIODE", fr: "pour la période", en: "for period", d: "SITUATION_TRIMESTRIELLE", r: "TRIMESTRE", ex: 5, q: 1 },
+    { id: "PUBLIE_POUR", fr: "est publié pour", en: "is published for", d: "RAPPORT", r: "FONDS", ex: 3, q: 1 },
+    { id: "INVESTIT_DANS", fr: "investit dans", en: "invests in", d: "FONDS", r: "ENTREPRISE", ex: 0, q: 1, issue: "noex" }
+  ],
+  attr: [
+    { id: "ANNEE_DE_VINTAGE", fr: "année de vintage", en: "vintage year", c: "FONDS", t: "integer" },
+    { id: "TAILLE_DU_FONDS", fr: "taille du fonds", en: "fund size", c: "FONDS", t: "decimal" },
+    { id: "DEVISE", fr: "devise", en: "currency", c: "FONDS", t: "string", v: ["EUR", "USD", "GBP"] },
+    { id: "ENGAGEMENT_ALPHA_III", fr: "engagement Alpha III", en: "", c: "FONDS", t: "decimal", issue: "specific" },
+    { id: "VNI", fr: "valeur nette d'inventaire", en: "net asset value", c: "SITUATION_TRIMESTRIELLE", t: "decimal" },
+    { id: "TVPI", fr: "TVPI", en: "TVPI", c: "SITUATION_TRIMESTRIELLE", t: "decimal" },
+    { id: "TV_I", fr: "TV I", en: "", c: "SITUATION_TRIMESTRIELLE", t: "decimal", issue: "dup" },
+    { id: "DPI", fr: "DPI", en: "DPI", c: "SITUATION_TRIMESTRIELLE", t: "decimal" },
+    { id: "DATE_D_ACQUISITION", fr: "date d'acquisition", en: "acquisition date", c: "INVESTISSEMENT", t: "date" },
+    { id: "MONTANT_INVESTI", fr: "montant investi", en: "amount invested", c: "INVESTISSEMENT", t: "decimal" },
+    { id: "SECTEUR", fr: "secteur", en: "sector", c: "ENTREPRISE", t: "string", v: ["Santé", "Logiciel", "Industrie"] },
+    { id: "PAYS", fr: "pays", en: "country", c: "ENTREPRISE", t: "string" }
+  ],
+  quotes: {
+    REALISE: ["Le fonds Alpha III a réalisé son premier investissement dans Beta SAS en mars.", "rapport T3 2025, p. 4"],
+    PORTE_SUR: ["L'investissement dans Beta SAS porte sur 35 % du capital.", "rapport T3 2025, p. 4"],
+    GERE_PAR: ["Alpha III est géré par Gamma Gestion.", "présentation, p. 2"],
+    FONDS: ["Alpha III est un fonds de capital-investissement de 450 M€ (millésime 2021).", "rapport T3 2025, p. 1"]
+  }
+};
+let lang = "fr", sel = "FONDS", vocabFilter = "attention", vocabSel = 0, modelTab = "explorer", trialTab = "questions";
+const inbox = [
+  { kind: "dup", t: "Possible duplicate", a: "QUARTERLY_REPORT", b: "RAPPORT", why: "Same concept in English and French.", type: "class" },
+  { kind: "dup", t: "Possible duplicate", a: "TV_I", b: "TVPI", why: "Almost the same wording, on the same class.", type: "attr" },
+  { kind: "dup", t: "Possible duplicate", a: "INVESTIT_DANS", b: "REALISE", why: "Both link a fund to its investments: questions would miss half the facts.", type: "rel" },
+  { kind: "w", t: "Named after one particular thing", a: "ENGAGEMENT_ALPHA_III", why: "Alpha III is one fund: that is data, not schema.", act: "Remove" },
+  { kind: "w", t: "Looks like a role", a: "SOCIETE_EN_PORTEFEUILLE", why: "A company is in the portfolio only while a fund holds it: better as the relation \"détient\".", act: "Turn into relation" },
+  { kind: "w", t: "Relation with no example", a: "INVESTIT_DANS", why: "Added for a question; no sentence in the documents links two things this way.", act: "Remove" },
+  { kind: "w", t: "Unused category", a: "MARCHE", why: "No class, relation or attribute uses it.", act: "Remove" },
+  { kind: "q", t: "Open question", a: "CQ6", why: "\"Quels sont les chiffres clés du fonds Alpha III au T3 2025 ?\" needs Situation trimestrielle → pour la période → Trimestre.", act: "Try again" }
+];
+const vocab = [
+  { t: "Quarterly Report", k: "class", def: "Rapport trimestriel d'un fonds.", src: "unverified", q: "", keep: true, note: "English wording: becomes the English label of Rapport trimestriel" },
+  { t: "TV I", k: "attribute", def: "Multiple de la valeur totale.", src: "unverified", q: "", keep: true, note: "Probably the same as TVPI" },
+  { t: "Chiffres clés", k: "class", def: "Tableau des principaux indicateurs du fonds.", src: "2 quotes", q: "CQ6", keep: true, note: "A report section, not a thing" },
+  { t: "Alpha III", k: "instance", def: "Fonds de capital-investissement de 450 M€.", src: "12 quotes", q: "CQ1, CQ6", keep: true, note: "An example: never part of the model" },
+  { t: "Fonds", k: "class", def: "Véhicule qui réunit des capitaux pour les investir.", src: "18 quotes", q: "CQ1–CQ5", keep: true, note: "" },
+  { t: "investit dans", k: "relation", def: "Un fonds prend une participation dans une entreprise.", src: "9 quotes", q: "CQ1, CQ2", keep: true, note: "" },
+  { t: "année de vintage", k: "attribute", def: "Année du premier closing du fonds.", src: "6 quotes", q: "CQ3", keep: true, note: "" },
+  { t: "Société de gestion", k: "class", def: "Société qui gère le fonds.", src: "5 quotes", q: "", keep: true, note: "" },
+  { t: "Avertissement réglementaire", k: "class", def: "Mention légale en bas de page.", src: "3 quotes", q: "", keep: false, note: "Set aside: legal boilerplate" }
+];
+const cats = [
+  { l: "Fonds", s: "véhicule d'investissement", d: "Véhicule qui réunit des capitaux d'investisseurs pour les investir.", ex: "Fonds secondaire, Alpha III, Fonds de fonds", on: true },
+  { l: "Entreprise", s: "société", d: "Société dans laquelle un fonds peut investir.", ex: "Société en portefeuille, Beta SAS", on: true },
+  { l: "Investissement", s: "deal; transaction", d: "Prise de participation datée d'un fonds dans une entreprise.", ex: "Acquisition, Cession, Co-investissement", on: true },
+  { l: "Situation trimestrielle", s: "chiffres du trimestre", d: "Valeurs d'un fonds arrêtées à la fin d'un trimestre.", ex: "VNI, TVPI, DPI", on: true },
+  { l: "Société de gestion", s: "gérant; GP", d: "Société qui gère un fonds et décide de ses investissements.", ex: "Gamma Gestion, General Partner", on: true },
+  { l: "Rapport", s: "reporting", d: "Document périodique publié pour un fonds.", ex: "Rapport trimestriel, Présentation", on: true },
+  { l: "Période", s: "", d: "Intervalle de temps auquel se rapportent des valeurs.", ex: "Trimestre, Année", on: true },
+  { l: "Marché", s: "", d: "Marché sur lequel des titres sont échangés.", ex: "—", on: false }
+];
+const fixes = [
+  ["Duplicate", "Merge Quarterly Report into Rapport", "Same concept in two languages: \"Quarterly Report\" becomes the English synonym of Rapport.", true],
+  ["Duplicate", "Merge TV I into TVPI", "Same ratio, read with a missing letter.", true],
+  ["Named after one particular thing", "Remove engagement Alpha III", "Alpha III is one fund: its commitment is data, captured by montant investi.", true],
+  ["Value that changes every period", "Move TVPI, DPI and VNI from Fonds to Situation trimestrielle", "These change every quarter: on the fund, each report would overwrite the previous one.", true],
+  ["Unused", "Remove the category Marché", "No class, relation or attribute uses it and no question needs it.", true],
+  ["Wrong language", "Rename Management Company → Société de gestion (English label: Management company)", "The label was in English.", false]
+];
+
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
+const cls = id => M.classes.find(c => c.id === id);
+const L = e => (lang === "en" && e.en) ? e.en : e.fr;
+const other = e => lang === "en" ? e.fr : e.en;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 2200) }
+function route() { const h = location.hash.slice(1); return STEPS.some(s => s[0] === h) ? h : "model" }
+
+function steps() {
+  const cur = STEPS.findIndex(s => s[0] === route());
+  $("#steps").innerHTML = STEPS.map(([k, n, sub], i) =>
+    `<button class="step ${i < cur ? "done" : ""} ${i === cur ? "on" : ""}" data-go="${k}"><span class="n">${i < cur ? "✓" : i}</span><span>${n}<small>${sub}</small></span></button>`).join("");
+}
+
+// ---------- screens ----------
+function projects() {
+  const rows = [["Fonds d'investissement", "Model (stop 3)", "8 to review", "today"], ["Contrats santé collective", "Published", "v3", "12 Nov"], ["Sinistres prévoyance", "Vocabulary (stop 1)", "running: reading 12 of 28 parts", "now"]];
+  return `<div class="card"><div class="head"><div><h2>Domain ontologies</h2><p class="lead">Each domain ontology describes one field and is shared by the knowledge bases of that field.</p></div>
+  <button class="btn primary" id="newOnto">New domain ontology</button></div>
+  <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Domain</th><th>Step</th><th>Status</th><th>Updated</th></tr></thead><tbody>
+  ${rows.map(r => `<tr data-go="model"><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2].startsWith("running") ? `<span class="tag warn">${r[2]}</span>` : r[2] === "8 to review" ? `<span class="tag bad">${r[2]}</span>` : `<span class="tag ok">${r[2]}</span>`}</td><td class="muted">${r[3]}</td></tr>`).join("")}
+  </tbody></table></div></div>
+  <div class="card" id="newForm" hidden><h2>New domain ontology</h2><form id="createForm" class="grid2" style="margin-top:10px">
+   <div class="field"><label for="f-title">Domain name</label><input id="f-title" placeholder="e.g. Santé collective" required></div>
+   <div class="field"><label for="f-lang">Main language of labels</label><select id="f-lang"><option>Français (with English labels)</option><option>English (with French labels)</option></select></div>
+   <div class="row" style="grid-column:1/-1"><button class="btn primary" type="submit">Create</button><span class="small muted">Everything else (short name, namespace) is derived from the name and can be changed later.</span></div></form></div>`;
+}
+
+function inputs() {
+  return `<div class="grid2">
+  <div class="card"><h2>Documents</h2><p class="lead">2 to 5 documents that describe the domain well.</p>
+   <div class="list" style="margin-top:10px">
+    ${[["Rapport trimestriel Alpha III T3 2025.pdf", "64 pages · 28 parts"], ["Présentation Gamma Gestion.pdf", "18 pages · 6 parts"], ["Règlement du fonds.docx", "41 pages · 14 parts"]].map(d => `<div class="sentence"><b>${d[0]}</b><span class="muted small">${d[1]}</span><button class="btn text sm" style="margin-left:auto">Preview text</button></div>`).join("")}
+    <button class="btn">Add documents</button></div></div>
+  <div class="card"><h2>Competency questions</h2><p class="lead">Questions the knowledge base must answer, as a user would ask them.</p>
+   <ol class="small" style="padding-left:18px;margin:10px 0">
+    <li>Quelles sont les sociétés en portefeuille du fonds Alpha III ?</li><li>Quels fonds ont investi dans des entreprises du secteur Santé ?</li>
+    <li>Quels fonds ont une année de vintage égale à 2021 ?</li><li>Quels investissements a réalisés chaque fonds en 2025 ?</li>
+    <li>Quels sont les chiffres clés du fonds Alpha III au T3 2025 ?</li></ol><button class="btn">Edit questions</button></div></div>
+  <div class="card job" id="jobCard"><div class="head"><div><h2>Propose the vocabulary</h2><p class="lead">Reads every part of the documents and proposes the words of the domain. Runs as a background job: you can close this page.</p></div>
+   <button class="btn primary" id="startJob">Start</button></div>
+   <div id="jobRun" hidden><div class="row small"><b>Reading the documents</b><span class="muted" id="jobPct">0 of 48 parts</span><span class="muted" style="margin-left:auto">≈ 6 min left</span></div>
+   <div class="progress"><i id="jobBar" style="width:0%"></i></div><div class="log" id="jobLog"></div></div></div>`;
+}
+
+function vocabulary() {
+  const att = vocab.filter(v => v.note && v.keep);
+  const shown = vocabFilter === "attention" ? att : vocabFilter === "kept" ? vocab.filter(v => v.keep) : vocab.filter(v => !v.keep);
+  const v = shown[Math.min(vocabSel, shown.length - 1)] || shown[0];
+  const k = { class: "class", attribute: "attr", relation: "rel", instance: "inst" };
+  return `<div class="card"><div class="head"><div><h2>Vocabulary</h2><p class="lead">408 terms found, 92 kept. Start with the ones that need attention: the rest is usually right.</p></div>
+   <div class="row"><button class="btn">Add a term</button><button class="btn primary" data-go="categories">Approve vocabulary</button></div></div>
+   <div class="row" style="margin:12px 0">${[["attention", `Needs attention (${att.length})`], ["kept", "Kept (92)"], ["aside", "Set aside (316)"]].map(([f, n]) => `<button class="chip ${vocabFilter === f ? "on" : ""}" data-vf="${f}">${n}</button>`).join("")}
+   <input class="chip" style="margin-left:auto;min-width:0" placeholder="Search terms" aria-label="Search terms"></div>
+   <div class="explorer" style="grid-template-columns:minmax(0,1fr) 340px">
+    <div class="scroll"><table><thead><tr><th>Keep</th><th>Term</th><th>Kind</th><th>Why it is here</th><th>Source</th></tr></thead><tbody>
+     ${shown.map((x, i) => `<tr class="${x === v ? "sel" : ""}" data-vs="${i}"><td><input type="checkbox" ${x.keep ? "checked" : ""} aria-label="Keep ${esc(x.t)}"></td><td><b>${esc(x.t)}</b></td><td><span class="tag ${k[x.k]}">${x.k}</span></td><td class="small">${esc(x.note || "—")}</td><td class="small ${x.src === "unverified" ? "" : "muted"}">${x.src === "unverified" ? '<span class="tag bad">quote not found</span>' : x.src}</td></tr>`).join("")}
+    </tbody></table></div>
+    <div class="card side" style="box-shadow:none">${v ? `<h3>${esc(v.t)} <span class="tag ${k[v.k]}">${v.k}</span></h3><p class="small">${esc(v.def)}</p>
+     <div class="field"><label for="v-kind">Kind</label><select id="v-kind">${["class", "attribute", "relation", "instance"].map(o => `<option ${o === v.k ? "selected" : ""}>${o}</option>`).join("")}</select></div>
+     <p class="small muted" style="margin:8px 0 4px">Source</p>${v.src === "unverified" ? '<div class="quote">« quarterly report of the fund »<cite>not found in the document as written: check this term</cite></div>' : '<div class="quote">« Alpha III est un fonds de capital-investissement de 450 M€ »<cite>rapport T3 2025, p. 1</cite></div>'}
+     <p class="small muted" style="margin:8px 0 4px">Used by questions: ${v.q || "none"}</p>
+     <div class="row" style="margin-top:8px"><button class="btn sm">Merge with…</button><button class="btn sm">Set aside</button></div>` : ""}</div>
+   </div></div>`;
+}
+
+function categories() {
+  return `<div class="card"><div class="head"><div><h2>Main categories</h2><p class="lead">The broad kinds of things in your domain. Every detailed class will be placed under one of them. Switch off what does not belong, rename by clicking a name.</p></div>
+   <div class="row"><button class="btn">Add a category</button><button class="btn primary" data-go="model">Approve ${cats.filter(c => c.on).length} categories</button></div></div>
+   <div class="cards" style="margin-top:12px">${cats.map((c, i) => `<div class="catcard ${c.on ? "" : "off"}"><div class="row" style="flex-wrap:nowrap"><input value="${esc(c.l)}" aria-label="Category name"><button class="switch ${c.on ? "on" : ""}" data-cat="${i}" aria-label="Keep ${esc(c.l)}" aria-pressed="${c.on}"></button></div>
+     ${c.s ? `<div class="small muted">Also called: ${esc(c.s)}</div>` : ""}<div class="small">${esc(c.d)}</div><div class="small muted">Covers: ${esc(c.ex)}</div></div>`).join("")}</div>
+   <details style="margin-top:12px"><summary>2 terms fit no category</summary><div class="small">Avertissement réglementaire (set aside in the vocabulary) · Benchmark — add a category, or leave them out.</div></details></div>`;
+}
+
+function children(id) { return M.classes.filter(c => c.parent === id) }
+function tree(list) {
+  return `<ul class="tree">${list.map(c => {
+    const kids = children(c.id);
+    const marks = (c.issue ? `<span class="mark ${c.issue === "dup" ? "dup" : ""}">${c.issue === "dup" ? "≈" : "!"}</span>` : "") + (c.q ? `<span class="mark" style="background:var(--surface-2);color:var(--muted)">${c.q}?</span>` : "");
+    return `<li><button class="node ${c.cat ? "category" : ""} ${c.id === sel ? "on" : ""}" data-sel="${c.id}"><span class="dot"></span>${esc(L(c))}<span class="marks">${marks}</span></button>${kids.length ? tree(kids) : ""}</li>`;
+  }).join("")}</ul>`;
+}
+function ancestors(id) { const out = []; let c = cls(id); while (c) { out.push(c.id); c = cls(c.parent) } return out }
+function detail(c) {
+  const anc = ancestors(c.id);
+  const attrs = M.attr.filter(a => anc.includes(a.c));
+  const rels = M.rel.filter(r => anc.includes(r.d) || anc.includes(r.r));
+  const parent = cls(c.parent);
+  const q = M.quotes[c.id];
+  return `<div class="head"><div><div class="row"><h2>${esc(L(c))}</h2>${c.cat ? '<span class="tag cat">main category</span>' : '<span class="tag class">class</span>'}<code class="muted">${c.id}</code></div>
+   <div class="small muted">${lang === "fr" ? "English" : "Français"}: ${esc(other(c) || "— missing")}${c.syn.length ? " · also called " + esc(c.syn.join(", ")) : ""}</div></div>
+   <div class="row"><button class="btn sm">Edit</button><button class="btn sm">Merge into…</button><button class="btn sm">Remove</button></div></div>
+   <p style="margin:10px 0">${esc(c.def) || '<span class="tag warn">no definition: ingestion will have to guess</span>'}</p>
+   ${parent ? `<div class="sentence">Every <b>${esc(L(c))}</b> is a <b>${esc(L(parent))}</b><span class="muted small">and inherits its attributes and relations</span></div>` : ""}
+   ${c.issue === "role" ? '<div class="banner" style="margin-top:8px;background:var(--warn-soft)">A company is in a portfolio only while a fund holds it: this looks like a role. <button class="btn sm" style="margin-left:auto">Turn into the relation “détient”</button></div>' : ""}
+   <div class="section-title"><h3>Attributes (${attrs.length})</h3><button class="btn text sm">Add an attribute</button></div>
+   ${attrs.length ? `<div class="scroll"><table><thead><tr><th>Attribute</th><th>${lang === "fr" ? "English" : "Français"}</th><th>Type</th><th>Allowed values</th><th>From</th></tr></thead><tbody>${attrs.map(a => `<tr><td><b>${esc(L(a))}</b>${a.issue === "dup" ? ' <span class="tag bad">≈ TVPI</span>' : a.issue === "specific" ? ' <span class="tag warn">one particular fund</span>' : ""}</td><td class="muted">${esc(other(a) || "—")}</td><td><code>${a.t}</code></td><td class="small">${a.v ? esc(a.v.join(", ")) : "—"}</td><td class="small muted">${a.c === c.id ? "own" : "inherited from " + esc(L(cls(a.c)))}</td></tr>`).join("")}</tbody></table></div>` : '<p class="small muted">None, own or inherited.</p>'}
+   <div class="section-title"><h3>Relations (${rels.length})</h3><button class="btn text sm">Add a relation</button></div>
+   <div class="list">${rels.map(r => `<div class="sentence"><b>${esc(L(cls(r.d)))}</b> <span class="rel">— ${esc(L(r))} →</span> <b>${esc(L(cls(r.r)))}</b>
+     <span class="small" style="margin-left:auto">${r.ex ? `<span class="tag ok">${r.ex} examples in the documents</span>` : '<span class="tag warn">no example in the documents</span>'} ${r.q ? `<span class="tag">${r.q} question${r.q > 1 ? "s" : ""}</span>` : ""}</span></div>`).join("") || '<p class="small muted">None.</p>'}</div>
+   <div class="section-title"><h3>Source</h3></div>${q ? `<div class="quote">« ${esc(q[0])} »<cite>${esc(q[1])}</cite></div>` : '<p class="small muted">Proposed from the vocabulary; open a relation to see its examples.</p>'}`;
+}
+function graph(c) {
+  const anc = ancestors(c.id);
+  const rels = M.rel.filter(r => r.d === c.id || r.r === c.id);
+  const near = [];
+  if (c.parent) near.push({ id: c.parent, label: "est un", isa: true, out: true });
+  children(c.id).forEach(k => near.push({ id: k.id, label: "est un", isa: true, out: false }));
+  rels.forEach(r => near.push(r.d === c.id ? { id: r.r, label: L(r), out: true } : { id: r.d, label: L(r), out: false }));
+  const W = 300, H = 300, cx = W / 2, cy = H / 2, R = 108;
+  const bw = n => Math.min(120, 16 + 6.4 * n.length);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Classes linked to ${esc(L(c))}"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--muted)"/></marker></defs>`;
+  near.forEach((n, i) => {
+    const a = -Math.PI / 2 + i * 2 * Math.PI / Math.max(near.length, 1);
+    n.x = cx + R * Math.cos(a); n.y = cy + R * Math.sin(a);
+    const [x1, y1, x2, y2] = n.out ? [cx, cy, n.x, n.y] : [n.x, n.y, cx, cy];
+    const k = 0.62, sx = x1 + (x2 - x1) * (1 - k) / 2, sy = y1 + (y2 - y1) * (1 - k) / 2, ex = x2 - (x2 - x1) * (1 - k) / 2, ey = y2 - (y2 - y1) * (1 - k) / 2;
+    s += `<line class="edge ${n.isa ? "isa" : ""}" x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" marker-end="url(#ar)"/>`;
+    s += `<text class="elabel" x="${(cx + n.x) / 2}" y="${(cy + n.y) / 2 - 4}" text-anchor="middle">${esc(n.label)}</text>`;
+  });
+  near.forEach(n => { const o = cls(n.id), t = L(o), w = bw(t); s += `<g data-sel="${o.id}" style="cursor:pointer"><rect class="box ${o.cat ? "category" : ""}" x="${n.x - w / 2}" y="${n.y - 13}" width="${w}" height="26" rx="5"/><text x="${n.x}" y="${n.y + 4}" text-anchor="middle">${esc(t.length > 18 ? t.slice(0, 17) + "…" : t)}</text></g>` });
+  const t = L(c), w = bw(t);
+  s += `<rect class="box center" x="${cx - w / 2}" y="${cy - 15}" width="${w}" height="30" rx="5"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" style="font-weight:600">${esc(t.length > 18 ? t.slice(0, 17) + "…" : t)}</text></svg>`;
+  return s;
+}
+function model() {
+  const top = M.classes.filter(c => !c.parent);
+  const tabs = [["explorer", "Explorer"], ["questions", "Questions", "1 open"], ["bulk", "Bulk edit"]];
+  return `<div class="card"><div class="head"><div><h2>Model</h2><p class="lead">${M.classes.length} classes, ${M.rel.length} relations, ${M.attr.length} attributes. Clear the list below, then read each class as sentences.</p></div>
+   <div class="row"><button class="btn">Ask for a change</button><button class="btn">Redraft</button><button class="btn primary" data-go="trial">Approve model</button></div></div>
+   <div class="section-title"><h3>To review <span class="count">${inbox.length}</span></h3><div class="progress" style="width:160px" title="${8 - inbox.length} of 8 done"><i style="width:${(8 - inbox.length) / 8 * 100}%"></i></div></div>
+   <div class="inbox">${inbox.map((it, i) => {
+     const name = id => { const e = cls(id) || M.attr.find(a => a.id === id) || M.rel.find(r => r.id === id); return e ? esc(L(e)) : id };
+     const btns = it.b ? `<button class="btn sm" data-ib="${i}">Keep ${name(it.b)}</button><button class="btn sm" data-ib="${i}">Keep ${name(it.a)}</button><button class="btn sm text" data-ib="${i}">Different</button>`
+       : `<button class="btn sm" data-ib="${i}">${it.act}</button><button class="btn sm text" data-ib="${i}">Ignore</button>`;
+     return `<div class="item ${it.kind === "dup" ? "dup" : it.kind === "q" ? "q" : ""}"><span class="stripe"></span><div><b>${it.t}:</b> ${name(it.a)}${it.b ? " ≈ " + name(it.b) : ""}<div class="why">${esc(it.why)}</div></div><div class="row">${btns}</div></div>`;
+   }).join("") || '<p class="small muted">Nothing left to review.</p>'}</div></div>
+  <div class="tabs">${tabs.map(([k, n, c]) => `<button class="tab ${modelTab === k ? "on" : ""}" data-mt="${k}">${n}${c ? `<span class="count">${c}</span>` : ""}</button>`).join("")}</div>
+  ${modelTab === "explorer" ? `<div class="explorer">
+   <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h3>Classes</h3><button class="btn text sm">Add</button></div>${tree(top)}
+    <p class="small muted" style="margin-top:10px"><span class="mark dup">≈</span> possible duplicate · <span class="mark">!</span> to check · <span class="mark" style="background:var(--surface-2);color:var(--muted)">2?</span> questions using it</p></div>
+   <div class="card">${detail(cls(sel))}</div>
+   <div class="card side"><h3>Around ${esc(L(cls(sel)))}</h3><p class="small muted">Its direct neighbours. Click one to open it.</p>${graph(cls(sel))}</div></div>`
+   : modelTab === "questions" ? questionsList(true) : bulk()}`;
+}
+function questionsList(model) {
+  const Q = [["CQ1", "Quelles sont les sociétés en portefeuille du fonds Alpha III ?", "a list", "Fonds → réalise → Investissement → porte sur → Entreprise", "answered", "12 results: Beta SAS, Delta Santé, Epsilon…"],
+    ["CQ2", "Quels fonds ont investi dans des entreprises du secteur Santé ?", "a list", "Entreprise (secteur = Santé) ← porte sur ← Investissement ← réalise ← Fonds", "answered", "3 results"],
+    ["CQ3", "Quels fonds ont une année de vintage égale à 2021 ?", "a list", "Fonds (année de vintage = 2021)", "answered", "4 results"],
+    ["CQ5", "Explique la stratégie d'investissement du fonds Alpha III.", "an explanation, from the text", "answered from the document text", "text", ""],
+    ["CQ6", "Quels sont les chiffres clés du fonds Alpha III au T3 2025 ?", "a value or one thing", "missing: Situation trimestrielle → pour la période → Trimestre", "gap", ""]];
+  return `<div class="card list">${Q.map(q => `<div class="sentence" style="display:grid;gap:4px"><div class="row"><b style="color:var(--fg)">${q[0]}</b> ${esc(q[1])}
+    <span style="margin-left:auto">${q[4] === "answered" ? '<span class="tag ok">covered</span>' : q[4] === "gap" ? '<span class="tag bad">open</span>' : '<span class="tag">from the text</span>'}</span></div>
+    <div class="small muted">The answer is <select aria-label="Kind of answer for ${q[0]}" class="chip">${["a list", "a value or one thing", "a count or calculation", "an explanation, from the text"].map(o => `<option ${o === q[2] ? "selected" : ""}>${o}</option>`).join("")}</select></div>
+    <div class="small"><span class="muted">Path:</span> ${esc(q[3])}</div>${!model && q[5] ? `<div class="small"><span class="muted">In the trial:</span> ${esc(q[5])}</div>` : ""}
+    ${q[4] === "gap" ? '<div><button class="btn sm">Complete the model for this question</button></div>' : ""}</div>`).join("")}</div>`;
+}
+function bulk() {
+  return `<div class="card"><p class="small muted" style="margin-top:0">Every element in one editable table, for large changes. Changes are kept as a draft until you save them.</p>
+  <div class="row" style="margin-bottom:8px">${["Classes", "Relations", "Attributes"].map((x, i) => `<button class="chip ${i === 2 ? "on" : ""}">${x}</button>`).join("")}</div>
+  <div class="scroll"><table><thead><tr><th>Label (fr)</th><th>Label (en)</th><th>Class</th><th>Type</th><th>Allowed values</th></tr></thead><tbody>
+  ${M.attr.map(a => `<tr><td>${esc(a.fr)}</td><td class="${a.en ? "" : "muted"}">${esc(a.en || "missing")}</td><td>${esc(cls(a.c).fr)}</td><td><code>${a.t}</code></td><td class="small">${a.v ? esc(a.v.join("; ")) : ""}</td></tr>`).join("")}
+  </tbody></table></div><div class="row" style="margin-top:10px"><button class="btn primary" disabled>Save changes</button><span class="small muted">No unsaved change</span></div></div>`;
+}
+
+function trial() {
+  const tabs = [["questions", "Questions"], ["missing", "What is missing", "3"], ["data", "Extracted data"], ["standards", "Standard links", "advanced"]];
+  return `<div class="kpis">${[["4 / 5", "questions answered"], ["162", "things found"], ["47", "facts it cannot express"], ["301", "facts refused"]].map(k => `<div class="card kpi"><div class="v">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("")}</div>
+  <div class="card"><div class="head"><div><h2>Trial on your documents</h2><p class="lead">The model was used to read your documents once, as ingestion will. Check the answers, then add what is clearly missing.</p></div>
+   <div class="row"><button class="btn">Run again</button><button class="btn primary" data-go="final">Approve</button></div></div></div>
+  <div class="tabs">${tabs.map(([k, n, c]) => `<button class="tab ${trialTab === k ? "on" : ""}" data-tt="${k}">${n}${c ? `<span class="count">${c}</span>` : ""}</button>`).join("")}</div>
+  ${trialTab === "questions" ? questionsList(false) : trialTab === "missing" ? `<div class="card list">
+   <p class="small muted" style="margin:0">Values the reader looked for in the documents and could not place, grouped by what is missing.</p>
+   ${[["“% of total NAV” on Entreprise", 16, "Add the attribute part de la VNI (decimal) to Entreprise"], ["“description” on Entreprise", 15, "Add the attribute description (text) to Entreprise"], ["“stratégie” on Fonds", 15, "Add the attribute stratégie d'investissement (text) to Fonds"]].map(m => `<div class="item"><span class="stripe"></span><div><b>${m[0]}</b> <span class="tag">${m[1]} times</span><div class="why">${m[2]}</div></div><div class="row"><button class="btn sm">Add</button><button class="btn sm text">Ignore</button></div></div>`).join("")}
+   <details><summary>Facts refused because they break the model (301), by cause</summary><div class="small"><table><tbody><tr><td>Value is not a number (taille du fonds = “450 M€”)</td><td>34</td></tr><tr><td>Attribute on the wrong class</td><td>146</td></tr><tr><td>Unknown class (“Custodian”)</td><td>16</td></tr></tbody></table></div></details></div>`
+   : trialTab === "data" ? `<div class="card scroll"><table><thead><tr><th>Class</th><th>Name</th><th>Values</th><th>Source</th></tr></thead><tbody>
+     <tr><td><span class="tag class">Fonds</span></td><td>Alpha III</td><td class="small">année de vintage = 2021 · devise = EUR</td><td class="small muted">rapport T3 2025, p. 1</td></tr>
+     <tr><td><span class="tag class">Entreprise</span></td><td>Beta SAS</td><td class="small">secteur = Santé · pays = France</td><td class="small muted">rapport T3 2025, p. 4</td></tr>
+     <tr><td><span class="tag class">Situation trimestrielle</span></td><td>Alpha III – T3 2025</td><td class="small">TVPI = 1.42 · DPI = 0.31</td><td class="small muted">rapport T3 2025, p. 2</td></tr></tbody></table></div>`
+   : `<div class="card list"><p class="small muted" style="margin:0">A link adds one line to the OWL file pointing to a public term. Your element keeps its name, labels and definition. Compare the definitions, not the words. Production does not read these links today. Undecided counts as refused.</p>
+     ${[["Résumé du mouvement", "attribute", "résumé (dcterms:abstract)", "Texte qui résume un mouvement du fonds sur la période.", "A summary of the resource.", "means the same as", "Written as rdfs:subPropertyOf: properties are always written this way, even when the meanings are the same."],
+        ["Rapport", "class", "Document (foaf:Document)", "Document périodique publié pour un fonds.", "A document (for example a text, an image, a recording).", "is a narrower kind of", "Written as rdfs:subClassOf: every Rapport is also a foaf:Document."]].map(l => `<div class="sentence" style="display:grid;gap:8px"><div class="row"><b>${l[0]}</b> ${l[5]} the standard term <b>${l[2]}</b><span class="tag" style="margin-left:auto">${l[1]}</span></div>
+       <div class="defs"><div class="def"><b>Yours</b><br>${l[3]}</div><div class="def"><b>Standard</b><br>${l[4]}</div></div><div class="small muted">${l[6]}</div>
+       <div class="seg" role="group" aria-label="Decision"><button>Accept</button><button class="on">Undecided</button><button>Refuse</button></div></div>`).join("")}</div>`}`;
+}
+
+function final() {
+  const n = fixes.filter(f => f[3]).length;
+  const groups = [...new Set(fixes.map(f => f[0]))];
+  return `<div class="card"><div class="head"><div><h2>Final check</h2><p class="lead">A last review found what slipped through earlier. The corrections are ticked: untick any you disagree with, then publish.</p></div></div>
+   <p class="small muted">English labels added to 14 elements that had none.</p>
+   ${groups.map(g => `<h3 style="margin-top:12px">${g}</h3>${fixes.map((f, i) => f[0] !== g ? "" : `<label class="fix"><input type="checkbox" data-fx="${i}" ${f[3] ? "checked" : ""}><span><b>${esc(f[1])}</b><br><span class="small muted">${esc(f[2])}</span></span></label>`).join("")}`).join("")}
+   <div class="head" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"><span class="small muted" id="fixCount">${n} of ${fixes.length} corrections will be applied in your name. Writes the OWL file, the extraction schema and the report.</span>
+   <button class="btn primary" data-go="published">Publish</button></div></div>`;
+}
+
+function published() {
+  return `<div class="card"><div class="head"><div><h2>Published</h2><p class="lead">Version 1, published today. Ingestion of the domain's knowledge bases uses it from now on.</p></div><button class="btn" data-go="model">Reopen a step</button></div>
+   <div class="cards" style="margin-top:12px">${[["fonds.owl", "Ontology for ingestion, labels in French and English"], ["extraction_schema.json", "Compact schema for the extraction prompts"], ["report.md", "Questions, catalogue, corrections, open points"]].map(f => `<div class="catcard"><b class="mono">${f[0]}</b><span class="small muted">${f[1]}</span><button class="btn sm">Download</button></div>`).join("")}</div>
+   <h3 style="margin-top:16px">In the OWL file</h3><pre class="log">&lt;owl:Class rdf:about="…/fonds#FONDS"&gt;
+  &lt;rdfs:label xml:lang="fr"&gt;Fonds&lt;/rdfs:label&gt;
+  &lt;rdfs:label xml:lang="en"&gt;Fund&lt;/rdfs:label&gt;
+  &lt;skos:altLabel xml:lang="fr"&gt;véhicule d'investissement&lt;/skos:altLabel&gt;
+&lt;/owl:Class&gt;</pre></div>`;
+}
+
+const SCREENS = { projects, inputs, vocabulary, categories, model, trial, final, published };
+function render() {
+  const r = route();
+  steps();
+  $("#view").innerHTML = `<div class="wrap" style="padding:0">${SCREENS[r]()}</div>`;
+  $("#openHelp").hidden = !HELP[r];
+  if (!$("#drawer").hidden && $("#drawer").dataset.kind === "help") openHelp();
+}
+function openHelp() {
+  const r = route(), h = HELP[r], d = $("#drawer"); d.dataset.kind = "help";
+  d.innerHTML = `<div class="head"><h2>How this step works</h2><button class="btn text" data-close>Close</button></div>
+   <h3>What it is for</h3><p>${h[0]}</p><h3>What to do</h3><p>${h[1]}</p><h3>What it changes</h3><p>${h[2]}</p>
+   <p class="small muted">Words like class or attribute are explained in the <button class="btn text sm" id="toGlossary">glossary</button>.</p>`;
+  d.hidden = false;
+}
+function openGlossary() {
+  const d = $("#drawer"); d.dataset.kind = "glossary";
+  d.innerHTML = `<div class="head"><h2>Glossary</h2><button class="btn text" data-close>Close</button></div><dl>${GLOSSARY.map(g => `<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join("")}</dl>`;
+  d.hidden = false;
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-go],[data-sel],[data-vf],[data-vs],[data-cat],[data-ib],[data-mt],[data-tt],[data-close],#openHelp,#openGlossary,#toGlossary,#lang-fr,#lang-en,#newOnto,#startJob");
+  if (!t) return;
+  if (t.dataset.go) { location.hash = t.dataset.go; if (t.dataset.go === "published") toast("Published") }
+  else if (t.dataset.sel) { sel = t.dataset.sel; modelTab = "explorer"; render() }
+  else if (t.dataset.vf) { vocabFilter = t.dataset.vf; vocabSel = 0; render() }
+  else if (t.dataset.vs && e.target.type !== "checkbox") { vocabSel = +t.dataset.vs; render() }
+  else if (t.dataset.cat) { cats[+t.dataset.cat].on = !cats[+t.dataset.cat].on; render() }
+  else if (t.dataset.ib) { const it = inbox.splice(+t.dataset.ib, 1)[0]; toast(t.textContent.startsWith("Keep") ? "Merged: the other wording is now a synonym" : t.textContent === "Different" ? "Kept apart: it will not be proposed again" : t.textContent === "Ignore" ? "Ignored" : it.act + ": done"); render() }
+  else if (t.dataset.mt) { modelTab = t.dataset.mt; render() }
+  else if (t.dataset.tt) { trialTab = t.dataset.tt; render() }
+  else if ("close" in t.dataset) $("#drawer").hidden = true;
+  else if (t.id === "openHelp") openHelp();
+  else if (t.id === "openGlossary" || t.id === "toGlossary") openGlossary();
+  else if (t.id === "lang-fr" || t.id === "lang-en") { lang = t.id.slice(5); $("#lang-fr").classList.toggle("on", lang === "fr"); $("#lang-en").classList.toggle("on", lang === "en"); render() }
+  else if (t.id === "newOnto") { $("#newForm").hidden = false; $("#f-title").focus() }
+  else if (t.id === "startJob") runJob(t);
+});
+document.addEventListener("change", e => {
+  if (e.target.dataset.fx) { fixes[+e.target.dataset.fx][3] = e.target.checked; const n = fixes.filter(f => f[3]).length; $("#fixCount").textContent = `${n} of ${fixes.length} corrections will be applied in your name. Writes the OWL file, the extraction schema and the report.` }
+});
+document.addEventListener("submit", e => { e.preventDefault(); toast("Created: add documents and questions next"); location.hash = "inputs" });
+function runJob(btn) {
+  btn.disabled = true; $("#jobRun").hidden = false;
+  const lines = ["▶ Reading the documents", "  ✓ part 1 kept from an earlier run", "  → part 2 (fast model)", "  … rate limit: waiting 9 s", "  ✓ part 2 in 14 s"];
+  let i = 0; const log = $("#jobLog");
+  const tick = setInterval(() => {
+    i++; const pct = Math.min(100, i * 9);
+    $("#jobBar").style.width = pct + "%"; $("#jobPct").textContent = `${Math.round(pct * .48)} of 48 parts`;
+    log.textContent += (lines[i - 1] || `  ✓ part ${i} in 12 s`) + "\n"; log.scrollTop = log.scrollHeight;
+    if (pct >= 100) { clearInterval(tick); log.textContent += "■ finished: 408 terms proposed\n"; toast("Vocabulary proposed: review it"); }
+  }, 450);
+}
+window.addEventListener("hashchange", render);
+render();
+</script>

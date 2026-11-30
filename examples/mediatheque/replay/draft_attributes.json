@@ -1,0 +1,26 @@
+{
+ "*": {
+  "attributes": [
+   {
+    "label": "montant annuel",
+    "definition": "Prix annuel d'une formule, en euros.",
+    "domain_label": "Formule",
+    "datatype": "decimal",
+    "allowed_values": [],
+    "term_ids": [
+     "T9"
+    ]
+   },
+   {
+    "label": "date de souscription",
+    "definition": "Date d'effet de l'abonnement.",
+    "domain_label": "Abonnement",
+    "datatype": "date",
+    "allowed_values": [],
+    "term_ids": [
+     "T6"
+    ]
+   }
+  ]
+ }
+}

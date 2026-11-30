@@ -1,0 +1,71 @@
+{
+ "*": {
+  "categories": [
+   {
+    "label": "Personne",
+    "definition": "Être humain en lien avec la médiathèque.",
+    "term_ids": [
+     "T1",
+     "T16"
+    ],
+    "synonyms": []
+   },
+   {
+    "label": "Ouvrage et œuvre",
+    "definition": "Œuvre décrite au catalogue.",
+    "term_ids": [
+     "T11",
+     "T12",
+     "T13"
+    ],
+    "synonyms": []
+   },
+   {
+    "label": "Exemplaire",
+    "definition": "Support physique d'un ouvrage.",
+    "term_ids": [
+     "T14"
+    ],
+    "synonyms": []
+   },
+   {
+    "label": "Abonnement",
+    "definition": "Droit nominatif souscrit par un adhérent, valable un an.",
+    "term_ids": [
+     "T2"
+    ],
+    "synonyms": []
+   },
+   {
+    "label": "Formule",
+    "definition": "Type d'abonnement proposé au public.",
+    "term_ids": [
+     "T8"
+    ],
+    "synonyms": []
+   },
+   {
+    "label": "Service",
+    "definition": "Prestation accessible via une formule.",
+    "term_ids": [
+     "T10"
+    ],
+    "synonyms": []
+   },
+   {
+    "label": "Emprunt",
+    "definition": "Prêt daté d'un exemplaire à un adhérent.",
+    "term_ids": [
+     "T3"
+    ],
+    "synonyms": []
+   },
+   {
+    "label": "personne",
+    "definition": "doublon, écarté",
+    "term_ids": [],
+    "synonyms": []
+   }
+  ]
+ }
+}

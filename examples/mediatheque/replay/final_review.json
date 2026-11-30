@@ -1,0 +1,48 @@
+{
+ "*": {
+  "fixes": [
+   {
+    "problem": "empty",
+    "edit": {
+     "op": "remove",
+     "kind": "class",
+     "name": "SERVICE",
+     "label": null,
+     "definition": null,
+     "synonyms": null,
+     "translation": null,
+     "translation_synonyms": null,
+     "parent": null,
+     "domain": null,
+     "range": null,
+     "datatype": null,
+     "allowed_values": null,
+     "merge_into": null,
+     "rationale": ""
+    },
+    "reason": "Service n'est utilisé que par une question (réponse à refuser : la question serait perdue)."
+   },
+   {
+    "problem": "other",
+    "edit": {
+     "op": "update",
+     "kind": "class",
+     "name": "FORMULE",
+     "label": null,
+     "definition": "Offre d'abonnement proposée au public, avec un tarif annuel.",
+     "synonyms": null,
+     "translation": null,
+     "translation_synonyms": null,
+     "parent": null,
+     "domain": null,
+     "range": null,
+     "datatype": null,
+     "allowed_values": null,
+     "merge_into": null,
+     "rationale": ""
+    },
+    "reason": "Définition trop vague pour l'ingestion."
+   }
+  ]
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "*": {
+  "items": [
+   {
+    "name": "PERSONNE",
+    "label": "Personne",
+    "synonyms": [],
+    "translation": "Person",
+    "translation_synonyms": []
+   },
+   {
+    "name": "OUVRAGE",
+    "label": "Ouvrage",
+    "synonyms": [
+     "œuvre"
+    ],
+    "translation": "Work",
+    "translation_synonyms": []
+   },
+   {
+    "name": "EXEMPLAIRE",
+    "label": "Exemplaire",
+    "synonyms": [],
+    "translation": "Copy",
+    "translation_synonyms": []
+   },
+   {
+    "name": "ABONNEMENT",
+    "label": "Abonnement",
+    "synonyms": [],
+    "translation": "Subscription",
+    "translation_synonyms": []
+   },
+   {
+    "name": "FORMULE",
+    "label": "Formule",
+    "synonyms": [],
+    "translation": "Plan",
+    "translation_synonyms": []
+   },
+   {
+    "name": "SERVICE",
+    "label": "Service",
+    "synonyms": [],
+    "translation": "Service",
+    "translation_synonyms": []
+   },
+   {
+    "name": "EMPRUNT",
+    "label": "Emprunt",
+    "synonyms": [],
+    "translation": "Loan",
+    "translation_synonyms": []
+   },
+   {
+    "name": "ADHERENT",
+    "label": "Adhérent",
+    "synonyms": [
+     "Lecteur inscrit",
+     "Lecteur"
+    ],
+    "translation": "Member",
+    "translation_synonyms": []
+   },
+   {
+    "name": "LIVRE",
+    "label": "Livre",
+    "synonyms": [
+     "roman"
+    ],
+    "translation": "Book",
+    "translation_synonyms": [
+     "novel"
+    ]
+   },
+   {
+    "name": "FILM",
+    "label": "Film",
+    "synonyms": [],
+    "translation": "Film",
+    "translation_synonyms": [
+     "Movie"
+    ]
+   },
+   {
+    "name": "AUTEUR",
+    "label": "Auteur",
+    "synonyms": [],
+    "translation": "Author",
+    "translation_synonyms": []
+   },
+   {
+    "name": "SOUSCRIT",
+    "label": "souscrit",
+    "synonyms": [],
+    "translation": "subscribes to",
+    "translation_synonyms": []
+   },
+   {
+    "name": "RELEVE_DE",
+    "label": "relève de",
+    "synonyms": [],
+    "translation": "belongs to",
+    "translation_synonyms": []
+   },
+   {
+    "name": "A_POUR_AUTEUR",
+    "label": "a pour auteur",
+    "synonyms": [],
+    "translation": "has author",
+    "translation_synonyms": []
+   },
+   {
+    "name": "POSSEDE_EXEMPLAIRE",
+    "label": "possède exemplaire",
+    "synonyms": [],
+    "translation": "has copy",
+    "translation_synonyms": []
+   },
+   {
+    "name": "EFFECTUE_PAR",
+    "label": "effectué par",
+    "synonyms": [],
+    "translation": "made by",
+    "translation_synonyms": []
+   },
+   {
+    "name": "PORTE_SUR",
+    "label": "porte sur",
+    "synonyms": [],
+    "translation": "concerns",
+    "translation_synonyms": []
+   },
+   {
+    "name": "INCLUT",
+    "label": "inclut",
+    "synonyms": [],
+    "translation": "includes",
+    "translation_synonyms": []
+   },
+   {
+    "name": "MONTANT_ANNUEL",
+    "label": "montant annuel",
+    "synonyms": [],
+    "translation": "annual amount",
+    "translation_synonyms": []
+   },
+   {
+    "name": "DATE_DE_SOUSCRIPTION",
+    "label": "date de souscription",
+    "synonyms": [],
+    "translation": "subscription date",
+    "translation_synonyms": []
+   },
+   {
+    "name": "NOMBRE_MAXIMAL_D_EMPRUNTS",
+    "label": "nombre maximal d'emprunts",
+    "synonyms": [],
+    "translation": "maximum number of loans",
+    "translation_synonyms": []
+   }
+  ]
+ }
+}

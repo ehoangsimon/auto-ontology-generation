@@ -1,0 +1,18 @@
+{
+ "*": {
+  "pairs": [
+   {
+    "kind": "class",
+    "a": "AUTEUR",
+    "b": "PERSONNE",
+    "reason": "Un auteur est une personne : même concept ?"
+   },
+   {
+    "kind": "class",
+    "a": "AUTEUR",
+    "b": "SOUSCRIT",
+    "reason": "(réponse invalide : types différents)"
+   }
+  ]
+ }
+}

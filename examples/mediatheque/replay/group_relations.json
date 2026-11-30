@@ -1,0 +1,80 @@
+{
+ "*": {
+  "relations": [
+   {
+    "label": "souscrit",
+    "definition": "Un adhérent souscrit un abonnement.",
+    "domain": "ADHERENT",
+    "range": "ABONNEMENT",
+    "predicate_ids": [
+     "P8"
+    ],
+    "term_ids": [
+     "T5"
+    ]
+   },
+   {
+    "label": "relève de",
+    "definition": "Un abonnement relève d'une formule.",
+    "domain": "ABONNEMENT",
+    "range": "FORMULE",
+    "predicate_ids": [
+     "P7"
+    ],
+    "term_ids": []
+   },
+   {
+    "label": "a pour auteur",
+    "definition": "Personne qui a écrit ou réalisé l'ouvrage.",
+    "domain": "LIVRE",
+    "range": "AUTEUR",
+    "predicate_ids": [
+     "P3",
+     "P5"
+    ],
+    "term_ids": []
+   },
+   {
+    "label": "possède exemplaire",
+    "definition": "Un ouvrage existe en exemplaires.",
+    "domain": "OUVRAGE",
+    "range": "EXEMPLAIRE",
+    "predicate_ids": [
+     "P1",
+     "P2"
+    ],
+    "term_ids": []
+   },
+   {
+    "label": "effectué par",
+    "definition": "L'adhérent qui emprunte.",
+    "domain": "EMPRUNT",
+    "range": "ADHERENT",
+    "predicate_ids": [
+     "P4"
+    ],
+    "term_ids": []
+   },
+   {
+    "label": "porte sur",
+    "definition": "L'exemplaire prêté.",
+    "domain": "EXEMPLAIRE",
+    "range": "EMPRUNT",
+    "predicate_ids": [
+     "P6"
+    ],
+    "term_ids": []
+   },
+   {
+    "label": "sans exemple",
+    "definition": "Relation sans aucun lien trouvé.",
+    "domain": "FORMULE",
+    "range": "SERVICE",
+    "predicate_ids": [
+     "P99"
+    ],
+    "term_ids": []
+   }
+  ]
+ }
+}

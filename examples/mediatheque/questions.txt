@@ -1,0 +1,7 @@
+# Questions de compétence (démo)
+1. Quel est le montant annuel d'une formule donnée ?
+2. Quels services sont inclus dans une formule ?
+3. Quels ouvrages a écrits ou réalisés un auteur ?
+4. Combien d'exemplaires un ouvrage possède-t-il ?
+5. Quels exemplaires un adhérent a-t-il empruntés ?
+6. Comment se déroule le remboursement d'un exemplaire perdu ?

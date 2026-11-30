@@ -1,0 +1,20 @@
+{
+ "*": {
+  "edits": [
+   {
+    "op": "update",
+    "kind": "class",
+    "name": "FILM",
+    "parent": "OUVRAGE",
+    "rationale": "Tout film est un ouvrage."
+   },
+   {
+    "op": "update",
+    "kind": "class",
+    "name": "OUVRAGE",
+    "parent": "LIVRE",
+    "rationale": "(erreur volontaire : cycle)"
+   }
+  ]
+ }
+}

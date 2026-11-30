@@ -1,0 +1,85 @@
+{
+ "reglement.md#1": {
+  "facts": [
+   {
+    "subject": "adhérent",
+    "subject_class": "ADHERENT",
+    "predicate": "souscrit",
+    "object": "abonnement",
+    "object_class": "ABONNEMENT",
+    "quote": "Chaque adhérent souscrit un abonnement d'une formule donnée."
+   },
+   {
+    "subject": "abonnement",
+    "subject_class": "ABONNEMENT",
+    "predicate": "relève de",
+    "object": "formule",
+    "object_class": "FORMULE",
+    "quote": "Chaque adhérent souscrit un abonnement d'une formule donnée."
+   },
+   {
+    "subject": "emprunt",
+    "subject_class": "EMPRUNT",
+    "predicate": "porte sur",
+    "object": "exemplaire",
+    "object_class": "EXEMPLAIRE",
+    "quote": "Un emprunt porte sur un seul exemplaire."
+   },
+   {
+    "subject": "emprunt",
+    "subject_class": "EMPRUNT",
+    "predicate": "est effectué par",
+    "object": "adhérent",
+    "object_class": "ADHERENT",
+    "quote": "L'adhérent peut emprunter des ouvrages."
+   },
+   {
+    "subject": "abonnement",
+    "subject_class": "ABONNEMENT",
+    "predicate": "est géré par",
+    "object": "bibliothécaire",
+    "object_class": "Bibliothécaire",
+    "quote": "Les bibliothécaires gèrent les abonnements."
+   }
+  ]
+ },
+ "catalogue.md#1": {
+  "facts": [
+   {
+    "subject": "Les Vents du large",
+    "subject_class": "LIVRE",
+    "predicate": "est écrit par",
+    "object": "Anaïs Morel",
+    "object_class": "Auteur",
+    "quote": "Le livre « Les Vents du large » est écrit par Anaïs Morel."
+   },
+   {
+    "subject": "Nuit d'été",
+    "subject_class": "FILM",
+    "predicate": "est réalisé par",
+    "object": "Paul Garrec",
+    "object_class": "AUTEUR",
+    "quote": "Le film « Nuit d'été » est réalisé par Paul Garrec."
+   },
+   {
+    "subject": "Les Vents du large",
+    "subject_class": "LIVRE",
+    "predicate": "a pour exemplaire",
+    "object": "R-101",
+    "object_class": "EXEMPLAIRE",
+    "quote": "La médiathèque en possède deux exemplaires, cotés R-101 et R-102."
+   },
+   {
+    "subject": "Nuit d'été",
+    "subject_class": "FILM",
+    "predicate": "est disponible en",
+    "object": "F-007",
+    "object_class": "EXEMPLAIRE",
+    "quote": "Il est disponible en un exemplaire coté F-007."
+   }
+  ]
+ },
+ "formules.md#1": {
+  "facts": []
+ }
+}
