@@ -1,7 +1,7 @@
 """Aide pour l'expert métier : à quoi sert chaque étape, quoi décider, et ce que chaque décision change.
 
-Mots simples, sans jargon d'ontologie sauf s'il est expliqué. Servie telle quelle par l'API (`GET /help`),
-pour que la page Angular et le prototype Streamlit affichent le même texte.
+Mots simples, sans jargon d'ontologie sauf s'il est expliqué. Servie telle quelle par l'API (`GET /help`)
+et affichée par la page Angular.
 """
 from __future__ import annotations
 

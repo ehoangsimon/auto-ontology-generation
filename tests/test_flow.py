@@ -539,3 +539,39 @@ def test_background_jobs_through_the_api(tmp_path, monkeypatch):
     tasks.write(p.dir, tasks.Job(id="j1", step="links", label="x", queued_at="now"))
     assert c.post("/tasks/run", json={"project": "sante_collective", "step": "links", "job": "nope"}).status_code == 404
     assert c.post("/tasks/run", json={"project": "sante_collective", "step": "links", "job": "j1"}).json()["status"] == "failed"
+
+
+def test_every_step_has_help():
+    from ontogen import help
+    from ontogen.schema import STAGES
+    assert all(help.page(x) for x in STAGES if x.endswith("review") or x in ("setup", "published"))
+
+
+def test_creating_a_project_needs_only_a_title(tmp_path, monkeypatch):
+    monkeypatch.setattr(project, "ROOT", tmp_path)
+    from ontogen.api import app
+    c = TestClient(app)
+    r = c.post("/projects", json={"title": "Mon domaine", "name": "Reporting Fonds 2026 !"})
+    assert r.status_code == 201 and r.json()["name"] == "reporting_fonds_2026"
+    assert r.json()["state"]["config"]["namespace"] == "http://example.org/ontology/reporting_fonds_2026#"
+    r = c.post("/projects", json={"title": "  "})
+    assert r.status_code == 409 and r.json()["detail"] == "donnez un nom au domaine"
+
+
+def test_a_failing_step_is_reported_and_logged(tmp_path, monkeypatch):
+    import time
+    monkeypatch.setattr(project, "ROOT", tmp_path)
+    for k in ("ONTOGEN_TASKS_QUEUE", "ONTOGEN_WORKER_URL"):
+        monkeypatch.delenv(k, raising=False)
+    from ontogen.api import app
+    c = TestClient(app)
+    c.post("/demo")
+    (tmp_path / "demo-mediatheque" / "replay.txt").write_text(str(tmp_path / "nowhere"))
+    c.post("/projects/demo-mediatheque/jobs", json={"step": "vocabulary"})
+    for _ in range(100):
+        j = c.get("/projects/demo-mediatheque/job").json()
+        if j["job"]["status"] in ("done", "failed"):
+            break
+        time.sleep(0.05)
+    assert j["job"]["status"] == "failed" and "pas de réponse enregistrée" in j["job"]["error"]
+    assert any("arrêt après" in line for line in j["log"])

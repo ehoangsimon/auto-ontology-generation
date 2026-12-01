@@ -1,7 +1,6 @@
 """Project service: the whole workflow behind one class.
 
-The CLI, the REST API and the Streamlit app are thin shells over it; the production
-Angular page would call the same operations through the API.
+The REST API (used by the Angular page) and the CLI are thin shells over it.
 
 setup -> [vocabulary_review] -> categories -> [categories_review] -> modeling -> [model_review]
       -> trial -> [final_review] -> checking -> [publish_review] -> published

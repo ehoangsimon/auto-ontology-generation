@@ -43,7 +43,6 @@ Orchestration is a stage machine in the project's state (no LangGraph): see GUID
 ## Interfaces
 
 - `web/`: the production page (Angular 20, PrimeNG, in French), over the REST API `ontogen/api.py`.
-- `app.py`: the Streamlit prototype, kept for quick local checks.
 - `ontogen` command line: `demo`, `create`, `status`, `run`, `approve`, `reopen`.
 
 ## Run it locally

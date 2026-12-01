@@ -231,21 +231,31 @@ def test_projects_have_separate_logs(tmp_path):
     assert [x.split("  ")[1] for x in runlog.tail(tmp_path / "a")] == ["only a"]
 
 
-def test_one_step_at_a_time():
-    import logging
+def test_one_step_at_a_time(tmp_path, monkeypatch):
     import threading
-    from ontogen import jobs
-    gate, reg = threading.Event(), {}
-    log = logging.getLogger("test")
-    job = jobs.start(reg, "p", "x", "ok", gate.wait, log)
+    import time
+    from ontogen import tasks
+    for k in ("ONTOGEN_TASKS_QUEUE", "ONTOGEN_WORKER_URL"):
+        monkeypatch.delenv(k, raising=False)
+    gate = threading.Event()
+    tasks.enqueue("p", tmp_path, "x", "Première étape", gate.wait)
     with pytest.raises(RuntimeError, match="déjà en cours"):
-        jobs.start(reg, "p", "y", "ok", gate.wait, log)
+        tasks.enqueue("p", tmp_path, "y", "Deuxième", gate.wait)
     gate.set()
-    job.thread.join(5)
-    assert not job.running and job.error is None
-    bad = jobs.start(reg, "p", "z", "ok", lambda: 1 / 0, log)
-    bad.thread.join(5)
-    assert isinstance(bad.error, ZeroDivisionError)
+    for _ in range(100):
+        if not tasks.busy(tmp_path):
+            break
+        time.sleep(0.02)
+    assert tasks.read(tmp_path).status == "done"
+    tasks.enqueue("p", tmp_path, "z", "Étape qui échoue", lambda: 1 / 0)
+    for _ in range(100):
+        if not tasks.busy(tmp_path):
+            break
+        time.sleep(0.02)
+    job = tasks.read(tmp_path)
+    assert job.status == "failed" and "division" in job.error
+    log = (tmp_path / "run.log").read_text()
+    assert "▶ Étape qui échoue" in log and "arrêt après" in log
 
 
 def test_cross_batch_merge_never_blocks_the_vocabulary():

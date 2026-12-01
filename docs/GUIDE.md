@@ -18,7 +18,7 @@ Contents
 10. [Background jobs and logs](#10-background-jobs-and-logs)
 11. [REST API](#11-rest-api)
 12. [The Angular page](#12-the-angular-page)
-13. [Streamlit prototype and command line](#13-streamlit-prototype-and-command-line)
+13. [Command line](#13-command-line)
 14. [Tests and the demo](#14-tests-and-the-demo)
 15. [Configuration](#15-configuration)
 16. [Known limits](#16-known-limits)
@@ -48,8 +48,7 @@ Principles, which every module follows:
 
 ```
 Angular page (web/)  ──HTTP──►  REST API (ontogen/api.py)  ──►  Project service (ontogen/project.py)
-Streamlit (app.py)  ───────────────────────────────────────►        │  one method per operation; owns the state
-CLI (ontogen/cli.py) ──────────────────────────────────────►        │
+CLI (ontogen/cli.py) ──────────────────────────────────────►        │  one method per operation; owns the state
                                                                      ├─ steps:  vocabulary.py, modeling.py, facts.py,
 Cloud Tasks ──POST /tasks/run──► api.worker ─► tasks.execute ─►      │          review.py, trial.py, reference.py
                                                                      ├─ rules:  edits.py (typed edits), checks.py
@@ -74,9 +73,9 @@ Cloud Tasks ──POST /tasks/run──► api.worker ─► tasks.execute ─�
 | `llm.py` | ~300 | Model providers, cache, retries, demo replay. |
 | `parsing.py` | ~110 | Documents → pages → chunks; question files. |
 | `tasks.py` | ~130 | Background jobs: Cloud Tasks, emulator, or a thread. |
-| `jobs.py`, `runlog.py` | ~85 | Streamlit's in-process jobs; the per-project log. |
+| `runlog.py` | ~40 | The per-project log. |
 | `help.py` | ~150 | Help texts and glossary (French), served at `GET /help`. |
-| `api.py`, `cli.py`, `app.py` | | The three front doors. |
+| `api.py`, `cli.py` | | The two front doors: REST (for the page) and command line. |
 
 ## 3. Orchestration (and why there is no LangGraph)
 
@@ -95,7 +94,7 @@ setup ─► [vocabulary_review] ─► categories ─► [categories_review] �
   work, sets the next stage, saves.
 - `Project.approve(by)` moves from a review stage to the next running stage (and, at the last stop, applies the accepted
   corrections and exports). `Project.reopen(stage, by)` goes back to an earlier stop; validated elements stay validated.
-- Who runs a step: the API's job system (`tasks.py`, section 10), or the CLI's `advance()`, or Streamlit's `jobs.py`.
+- Who runs a step: the API's job system (`tasks.py`, section 10), or the CLI's `advance()`.
   The page chains "approve, then start the next step" so the expert only ever approves.
 - Durability, the job of LangGraph's checkpointer, comes from two things: `state.json` is rewritten atomically after
   each step with a revision number (a concurrent change is refused), and every model answer is in `cache/`, so a step
@@ -398,8 +397,6 @@ pays again for that task.
 `runlog.project_logger` writes `run.log` (and the terminal): step start/end, each model call (task, key, model, time,
 tokens), waits and retries, never document text or keys. `GET /projects/{name}/job` returns the job and the last lines.
 
-`jobs.py` is the older in-process runner used only by Streamlit.
-
 ## 11. REST API
 
 `uvicorn ontogen.api:app`, interactive docs at `/docs`. Errors: 409 for a workflow rule (`WorkflowError`, `ParseError`,
@@ -455,20 +452,19 @@ French messages).
 `environment.ts` / `environment.prod.ts`: API base URL and whether the demo button shows. `proxy.conf.json` sends `/api`
 to `127.0.0.1:8000` in development.
 
-## 13. Streamlit prototype and command line
+## 13. Command line
 
-`app.py` drives the same `Project` in-process: useful for quick checks; its own labels are English (the API's messages
-are French). `ontogen` CLI: `demo`, `create`, `status`, `run` (to the next stop), `approve`, `reopen`.
+`ontogen` drives the same `Project` without the page: `demo`, `create`, `status`, `run` (to the next stop), `approve`,
+`reopen`. Useful for scripts and quick checks.
 
 ## 14. Tests and the demo
 
-`pytest` (82 tests):
+`pytest` (78 tests):
 
 | File | Covers |
 | --- | --- |
-| `tests/test_flow.py` | the whole workflow on the demo, edit rules, merges, checks, categories, class check, relations from facts, two languages, duplicates, last review, API, background jobs |
+| `tests/test_flow.py` | the whole workflow on the demo, edit rules, merges, checks, categories, class check, relations from facts, two languages, duplicates, last review, API (creation, jobs, failures), help texts |
 | `tests/test_io.py` | provider choice, cache, retries, quotas, budget, Ollama, parsing, chunking, logging, batching |
-| `tests/test_app.py` | the Streamlit app driven through every stop |
 | `tests/test_contract.py` | the OWL against copies of the production loaders; catalogue rules; standard ontology loading |
 
 `web`: `npx ng test` (Karma, 4 tests on the store and step mapping).

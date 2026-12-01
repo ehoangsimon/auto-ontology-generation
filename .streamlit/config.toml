@@ -1,6 +1,0 @@
-[server]
-# no login in the prototype: never listen on the network
-address = "localhost"
-
-[browser]
-gatherUsageStats = false

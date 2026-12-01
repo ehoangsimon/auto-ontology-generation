@@ -31,8 +31,8 @@ Effort: S = under a day, M = a few days, L = a week or more.
   pages,shared}` becomes a lazy feature of the existing Angular app.
 - **How:** copy with history if wanted (`git subtree` or `git filter-repo` from this repository), keep `tests/` and
   `examples/mediatheque/` (the demo is the tests' fixture). Add the Python dependencies to Almia's project file:
-  `pydantic`, `rdflib`, `fastapi`, `python-docx` (and `google-cloud-tasks`, `grpcio` for jobs). Streamlit, LiteParse,
-  `openai` are not needed in production (see 11).
+  `pydantic`, `rdflib`, `fastapi`, `python-docx` (and `google-cloud-tasks`, `grpcio` for jobs). LiteParse and `openai`
+  are not needed in production (see 11).
 - **(to confirm)** one service of its own, or routes added to an existing FastAPI app.
 
 ## 2. Google GenAI model provider
@@ -192,7 +192,6 @@ e. **Trial feedback.** Recurring "missing attribute" and `unmapped` facts become
 
 ## 11. Cleanup once integrated
 
-- Remove `app.py`, `ontogen/jobs.py`, `.streamlit/` and `tests/test_app.py` once the Angular page is in use.
 - Keep or remove the Groq, OpenAI and Ollama providers (they are useful for local work without Vertex access).
 - Remove LiteParse once Almia's parser is plugged in.
 

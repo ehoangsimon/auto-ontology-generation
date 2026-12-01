@@ -2,21 +2,6 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "ontology-workshop",
-      "runtimeExecutable": ".venv/bin/streamlit",
-      "runtimeArgs": [
-        "run",
-        "app.py",
-        "--server.port",
-        "8511",
-        "--server.headless",
-        "true",
-        "--browser.gatherUsageStats",
-        "false"
-      ],
-      "port": 8511
-    },
-    {
       "name": "api",
       "runtimeExecutable": ".venv/bin/uvicorn",
       "runtimeArgs": [
